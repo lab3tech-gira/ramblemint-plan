@@ -347,8 +347,8 @@ dialog#lb::backdrop{background:rgba(6,7,8,.82);backdrop-filter:blur(3px);overflo
   </article>
 
   <!-- 2 -->
-  <article class="frame" data-title="2 방문 지역 · 사진 필터">
-    <div class="fh"><span class="t">2 방문 지역 · 사진 필터</span><button class="zoom" type="button" aria-label="2 방문 지역 · 사진 필터 크게 보기">⤢</button></div>
+  <article class="frame" data-title="2 방문 지역 · 추억 리플레이">
+    <div class="fh"><span class="t">2 방문 지역 · 추억 리플레이</span><button class="zoom" type="button" aria-label="2 방문 지역 · 추억 리플레이 크게 보기">⤢</button></div>
     <div class="screen shot">
       <div class="sb"><span>9:41</span><span><i class="sig"></i><i class="bat"></i></span></div>
       <div class="body">
@@ -361,17 +361,24 @@ dialog#lb::backdrop{background:rgba(6,7,8,.82);backdrop-filter:blur(3px);overflo
           <div class="mapwrap" style="width:74px;padding:2px"><div class="map" data-map="kansai"></div></div>
         </div>
         <div class="gap8"></div>
-        <div class="box row2" style="padding:8px 10px;justify-content:flex-start;gap:8px">
+        <div class="box row2" style="padding:7px 10px;justify-content:flex-start;gap:8px">
           <span class="ico" data-icon="torii"></span>
-          <div><div style="font-weight:700">후시미 이나리 도리이</div><div class="tiny">2024.11.13 열림 · 이날 사진 28장</div></div>
+          <div><div style="font-weight:700">후시미 이나리 도리이</div><div class="tiny">2024.11.13 열림 · 탭하면 이 스팟 사진만 재생</div></div>
         </div>
-        <div class="gap10"></div>
+        <div class="gap8"></div>
         <div class="photo-scope" data-f="orig">
-          <div class="ph" style="height:176px"><img class="img ph-img" src="photo-kyoto-gion.jpg" alt="교토 기온 골목의 해 질 녘 사진" loading="eager" decoding="async"><div class="ph-tint"></div>
-            <span style="position:absolute;left:8px;bottom:7px;font-size:8px;color:#fff;opacity:.92;text-shadow:0 1px 3px rgba(0,0,0,.6)">2024.11.12 17:36 · 기온</span>
+          <div class="ph replay-box" style="height:178px;cursor:pointer" title="클릭하면 다음 추억 사진으로 넘어갑니다">
+            <div style="position:absolute;top:7px;left:8px;right:8px;z-index:4;display:flex;gap:3px">
+              <span class="rp-seg" style="flex:1;height:2.5px;border-radius:2px;background:#7fe3c0"></span>
+              <span class="rp-seg" style="flex:1;height:2.5px;border-radius:2px;background:rgba(255,255,255,.35)"></span>
+              <span class="rp-seg" style="flex:1;height:2.5px;border-radius:2px;background:rgba(255,255,255,.35)"></span>
+            </div>
+            <span class="rp-badge" style="position:absolute;top:15px;right:8px;z-index:4;background:rgba(7,20,26,.74);color:#7fe3c0;font-size:7.5px;font-weight:700;padding:2px 6px;border-radius:999px">▶ 자동 슬라이드</span>
+            <img class="img ph-img rp-img" src="photo-kyoto-gion.jpg" alt="교토 기온 골목의 해 질 녘 사진" loading="eager" decoding="async" style="transition:transform 3.6s ease,opacity .45s ease;transform:scale(1.03)"><div class="ph-tint"></div>
+            <span class="rp-cap" style="position:absolute;left:8px;bottom:7px;z-index:4;font-size:8px;color:#fff;opacity:.95;text-shadow:0 1px 3px rgba(0,0,0,.7)">2024.11.12 17:36 · 기온 (1/3)</span>
           </div>
           <div class="gap6"></div>
-          <div class="h-m" style="font-size:9.5px">이 사진의 색감</div>
+          <div class="h-m" style="font-size:9.5px">이 사진의 색감 (슬라이드 실시간 적용)</div>
           <div class="gap4"></div>
           <div class="chips">
             <button type="button" class="chip fchip on" data-f="orig">원본</button>
@@ -381,12 +388,12 @@ dialog#lb::backdrop{background:rgba(6,7,8,.82);backdrop-filter:blur(3px);overflo
           </div>
         </div>
         <div class="hr"></div>
-        <div class="row2"><div class="h-m" style="font-size:10px">날짜별 묶음</div><span class="tiny">2024.11.12 – 11.15</span></div>
+        <div class="row2"><div class="h-m" style="font-size:10px">교토 가볼만한 곳 · 3/6 방문</div><span class="tiny">전체 ›</span></div>
         <div class="gap6"></div>
-        <div style="display:flex;flex-direction:column;gap:7px">
-          <div class="row2"><div class="row2" style="gap:7px"><img class="th" src="photo-kyoto-gion.jpg" alt="" style="width:30px;height:30px;object-fit:cover"><div><b>11.12 화</b> · 기온·기요미즈데라<div class="tiny">사진 31장</div></div></div><span class="tiny">›</span></div>
-          <div class="row2"><div class="row2" style="gap:7px"><span class="th t1" style="width:30px;height:30px"></span><div><b>11.13 수</b> · 후시미 이나리<div class="tiny">사진 28장 · 도리이 열림</div></div></div><span class="tiny">›</span></div>
-          <div class="row2"><div class="row2" style="gap:7px"><span class="th t2" style="width:30px;height:30px"></span><div><b>11.14 목</b> · 아라시야마<div class="tiny">사진 27장</div></div></div><span class="tiny">›</span></div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <div class="row2"><div class="row2" style="gap:7px"><img class="th" src="photo-kyoto-gion.jpg" alt="" style="width:28px;height:28px;object-fit:cover"><div><b>기온 · 기요미즈데라</b><div class="tiny">11.12 화 · 사진 31장 · ▶</div></div></div><span class="tag">방문</span></div>
+          <div class="row2"><div class="row2" style="gap:7px"><span class="th t1" style="width:28px;height:28px"></span><div><b>후시미 이나리</b><div class="tiny">11.13 수 · 사진 28장 · ▶</div></div></div><span class="tag">방문</span></div>
+          <div class="row2"><div class="row2" style="gap:7px"><span class="th t2" style="width:28px;height:28px"></span><div><b>우지 · 뵤도인</b><div class="tiny">아직 안 가본 스팟</div></div></div><span class="tag gray">미방문</span></div>
         </div>
         <div class="spacer"></div>
         <div class="gap8"></div>
@@ -655,6 +662,74 @@ dialog#lb::backdrop{background:rgba(6,7,8,.82);backdrop-filter:blur(3px);overflo
     </div>
   </article>
 
+  <!-- 7 과거 추억 사진첩 -->
+  <article class="frame" data-title="7 과거 추억 사진첩 · 리플레이">
+    <div class="fh"><span class="t">7 과거 추억 사진첩 · 리플레이</span><button class="zoom" type="button" aria-label="7 과거 추억 사진첩 · 리플레이 크게 보기">⤢</button></div>
+    <div class="screen shot">
+      <div class="sb"><span>9:41</span><span><i class="sig"></i><i class="bat"></i></span></div>
+      <div class="body">
+        <div class="row2" style="height:26px"><div class="h-l">추억 사진첩</div><span class="tiny">여행 4번 · 412장</span></div>
+        <div class="gap6"></div>
+        <div class="chips">
+          <span class="chip on">전체</span>
+          <span class="chip">2025</span>
+          <span class="chip">2024</span>
+          <span class="chip">2023</span>
+          <span class="chip">지역별</span>
+        </div>
+        <div class="gap8"></div>
+        <!-- Highlight Auto-Replay Card -->
+        <div style="background:#07141a;color:#eef6f3;border-radius:11px;padding:9px 11px;display:flex;align-items:center;justify-content:space-between;gap:8px">
+          <div style="display:flex;align-items:center;gap:8px">
+            <img src="photo-kyoto-gion.jpg" alt="" style="width:36px;height:36px;border-radius:7px;object-fit:cover;border:1px solid rgba(127,227,192,.45)">
+            <div>
+              <div style="font-size:9.5px;font-weight:700;color:#7fe3c0">▶ 교토·오사카 추억 리플레이</div>
+              <div style="font-size:8px;color:#9eb8b0">2024.11 · 86장 자동 슬라이드</div>
+            </div>
+          </div>
+          <span style="font-size:12px;color:#7fe3c0">›</span>
+        </div>
+        <div class="gap10"></div>
+
+        <!-- Trip 1 -->
+        <div class="row2"><b style="font-size:10px">2025.03 후쿠오카 · 3일</b><span class="tiny">41장 · ▶</span></div>
+        <div class="gap4"></div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px">
+          <img src="photo-kagawa-sea.jpg" alt="" style="width:100%;height:56px;object-fit:cover;border-radius:6px">
+          <img src="art-tokyo-tower.jpg" alt="" style="width:100%;height:56px;object-fit:cover;border-radius:6px;filter:hue-rotate(15deg)">
+          <div style="height:56px;border-radius:6px;background:linear-gradient(145deg,#1d3b46,#0d222b);color:#7fe3c0;font-size:8.5px;font-weight:700;display:flex;align-items:center;justify-content:center">+39장</div>
+        </div>
+        <div class="gap10"></div>
+
+        <!-- Trip 2 -->
+        <div class="row2"><b style="font-size:10px">2024.11 교토·오사카·나라 · 4일</b><span class="tiny">86장 · ▶</span></div>
+        <div class="gap4"></div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px">
+          <img src="photo-kyoto-gion.jpg" alt="" style="width:100%;height:56px;object-fit:cover;border-radius:6px">
+          <img src="photo-kyoto-gion.jpg" alt="" style="width:100%;height:56px;object-fit:cover;border-radius:6px;filter:sepia(.35) contrast(1.06) saturate(1.15)">
+          <div style="height:56px;border-radius:6px;background:linear-gradient(145deg,#2b211a,#14100d);color:#f3c15b;font-size:8.5px;font-weight:700;display:flex;align-items:center;justify-content:center">+84장</div>
+        </div>
+        <div class="gap10"></div>
+
+        <!-- Trip 3 -->
+        <div class="row2"><b style="font-size:10px">2023.04 도쿄·가마쿠라 · 5일</b><span class="tiny">142장 · ▶</span></div>
+        <div class="gap4"></div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px">
+          <img src="art-tokyo-tower.jpg" alt="" style="width:100%;height:56px;object-fit:cover;border-radius:6px">
+          <img src="photo-kagawa-sea.jpg" alt="" style="width:100%;height:56px;object-fit:cover;border-radius:6px;filter:saturate(.85) contrast(1.1)">
+          <div style="height:56px;border-radius:6px;background:linear-gradient(145deg,#132a33,#07141a);color:#7fe3c0;font-size:8.5px;font-weight:700;display:flex;align-items:center;justify-content:center">+140장</div>
+        </div>
+        <div class="spacer"></div>
+      </div>
+      <nav class="tabbar" aria-hidden="true">
+        <span class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>지도</span>
+        <span class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 2h6l1-2h5"/></svg>정리함<span class="dot">2</span></span>
+        <span class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M9 16h6"/></svg>카드</span>
+        <span class="tab on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3"/></svg>추억첩</span>
+      </nav>
+    </div>
+  </article>
+
   <!-- Board B -->
   <article class="frame" data-title="어떻게 이기고, 어떻게 알릴까">
     <div class="fh"><span class="t">어떻게 이기고, 어떻게 알릴까</span><button class="zoom" type="button" aria-label="어떻게 이기고, 어떻게 알릴까 크게 보기">⤢</button></div>
@@ -855,8 +930,35 @@ window.RM_JP_MAP={"w":1000,"h":1132,"regions":["홋카이도","도호쿠","간�
   }
   frames.forEach(function(f,i){
     f.querySelector('.zoom').addEventListener('click', function(){ openAt(i); });
-    f.querySelector('.shot').addEventListener('click', function(e){ if(!e.target.closest('.fchip')) openAt(i); });
+    f.querySelector('.shot').addEventListener('click', function(e){ if(!e.target.closest('.fchip,.replay-box')) openAt(i); });
   });
+  // 2번 화면 갤러리 추억 자동 슬라이드 리플레이
+  (function(){
+    var slides=[
+      {src:'photo-kyoto-gion.jpg', cap:'2024.11.12 17:36 · 기온 (1/3)', scale:'1.05'},
+      {src:'photo-kagawa-sea.jpg', cap:'2024.11.13 16:20 · 근교 바다 (2/3)', scale:'1.09'},
+      {src:'art-tokyo-tower.jpg', cap:'2024.11.14 20:10 · 야경 기록 (3/3)', scale:'1.04'}
+    ];
+    var idx=0;
+    function renderSlide(box){
+      var s=slides[idx], img=box.querySelector('.rp-img'), cap=box.querySelector('.rp-cap'), segs=box.querySelectorAll('.rp-seg');
+      if(!img) return;
+      img.style.opacity='0.35';
+      setTimeout(function(){
+        img.src=s.src; img.style.transform='scale('+s.scale+')'; img.style.opacity='1';
+        if(cap) cap.textContent=s.cap;
+        segs.forEach(function(g,k){ g.style.background=k<=idx?'#7fe3c0':'rgba(255,255,255,.35)'; });
+      },180);
+    }
+    document.addEventListener('click', function(e){
+      var b=e.target.closest('.replay-box'); if(!b) return;
+      idx=(idx+1)%slides.length; renderSlide(b);
+    });
+    setInterval(function(){
+      idx=(idx+1)%slides.length;
+      document.querySelectorAll('.replay-box').forEach(renderSlide);
+    }, 3600);
+  })();
   dlg.querySelector('.lb-x').addEventListener('click', function(){ dlg.close(); });
   dlg.addEventListener('keydown', function(e){
     if(e.key==='ArrowRight'){ e.preventDefault(); openAt(cur+1); }
