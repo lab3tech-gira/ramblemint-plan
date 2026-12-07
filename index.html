@@ -262,7 +262,7 @@ dialog#lb::backdrop{background:rgba(6,7,8,.82);backdrop-filter:blur(3px);overflo
     </div>
   </div>
   <div class="tools">
-    <a href="plan.html" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:8px;background:#7fe3c0;color:#07141a;font-weight:700;font-size:13px;text-decoration:none;margin-right:8px;">기획서 전문 보기 (6p)</a><a href="plan.pdf" download style="display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:8px;background:#1e2326;color:#d6e7e1;border:1px solid #30383d;font-weight:600;font-size:13px;text-decoration:none;margin-right:8px;">PDF</a><button class="print-btn" type="button" onclick="window.print()">
+    <a href="plan.html" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:8px;background:#7fe3c0;color:#07141a;font-weight:700;font-size:13px;text-decoration:none;margin-right:8px;">기획서 전문 보기 (7p)</a><a href="plan.pdf" download style="display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:8px;background:#1e2326;color:#d6e7e1;border:1px solid #30383d;font-weight:600;font-size:13px;text-decoration:none;margin-right:8px;">PDF</a><button class="print-btn" type="button" onclick="window.print()">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>
       PDF 인쇄
     </button>
@@ -296,11 +296,35 @@ dialog#lb::backdrop{background:rgba(6,7,8,.82);backdrop-filter:blur(3px);overflo
   </div>
 </section>
 
-<!-- ═════════════ ROW 1 ═════════════ -->
-<section class="row" aria-label="핵심 화면 0~2와 스캔 규칙">
+<!-- Overall User Flow & IA Map -->
+<section style="margin-bottom:26px;padding:16px 20px;border-radius:14px;background:#16191d;border:1px solid #282e35;color:#dbe8e4" aria-label="전체 유저 플로우 및 화면 배치도">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px">
+    <div style="font-size:11px;font-weight:800;color:#7fe3c0;letter-spacing:.08em">USER FLOW · 전체 화면 배치도 (클릭 시 해당 화면으로 이동)</div>
+    <div style="font-size:11px;color:#8fa39d">하단 4탭 구조: <b>지도</b> · <b>추억첩</b> · <b>카드</b> · <b>마이(도감/설정)</b></div>
+  </div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px">
+    <a href="#f0" style="padding:7px 11px;border-radius:9px;background:#0e222b;border:1px solid #2a4854;color:#e9f5f1;text-decoration:none;font-weight:700">0 시작 · 권한</a>
+    <span style="color:#7fe3c0;font-weight:800">→</span>
+    <a href="#f1" style="padding:7px 12px;border-radius:9px;background:#0b2a26;border:1.5px solid #7fe3c0;color:#7fe3c0;text-decoration:none;font-weight:800">1 홈 · 랜드마크 지도 (허브)</a>
+    <span style="color:#7fe3c0;font-weight:800">→</span>
+    <div style="display:inline-flex;gap:6px;padding:5px 8px;border-radius:10px;background:#111417;border:1px dashed #354048;align-items:center;flex-wrap:wrap">
+      <a href="#f2" style="padding:5px 9px;border-radius:7px;background:#1a2b27;color:#a5f0d4;text-decoration:none;font-weight:700">2 가본 곳 · 리플레이</a>
+      <a href="#f3" style="padding:5px 9px;border-radius:7px;background:#162530;color:#8cd9f7;text-decoration:none;font-weight:700">3 안 가본 곳 · 각도 팁</a>
+      <a href="#f4" style="padding:5px 9px;border-radius:7px;background:#2b2315;color:#f3c15b;text-decoration:none;font-weight:700">4 정리함 · 보정</a>
+    </div>
+    <span style="color:#7fe3c0;font-weight:800">→</span>
+    <a href="#f5" style="padding:7px 11px;border-radius:9px;background:#261f12;border:1px solid #b58d38;color:#f8d47c;text-decoration:none;font-weight:700">5 9:16 슬라이드 · 소셜 공유</a>
+    <span style="color:#5c6f6a;margin:0 4px">|</span>
+    <a href="#f6" style="padding:6px 10px;border-radius:8px;background:#1b2026;border:1px solid #303840;color:#d6e3df;text-decoration:none;font-weight:600">6 추억 사진첩</a>
+    <a href="#f7" style="padding:6px 10px;border-radius:8px;background:#1b2026;border:1px solid #303840;color:#d6e3df;text-decoration:none;font-weight:600">7 뱃지 도감</a>
+    <a href="#f8" style="padding:6px 10px;border-radius:8px;background:#1b2026;border:1px solid #7fe3c0;color:#7fe3c0;text-decoration:none;font-weight:700">8 마이페이지 · 설정</a>
+  </div>
+</section>
 
-  <!-- 0 -->
-  <article class="frame" data-title="0 시작 · 사진 허용">
+<!-- ═════════════ ROW 1: 진입 → 메인 지도 → 방문/미방문 탐색 + 스캔 규칙 ═════════════ -->
+<div style="font-size:12px;font-weight:800;color:#7fe3c0;letter-spacing:.08em;margin-bottom:10px">FLOW 1 · 진입 → 메인 지도 → 가본 곳 리플레이 / 안 가본 곳 탐색</div>
+<section class="row" aria-label="유저 플로우 1행: 0~3 화면과 스캔 예외 보드">
+<article id="f0" class="frame" data-title="0 시작 · 사진 허용">
     <div class="fh"><span class="t">0 시작 · 사진 허용</span><button class="zoom" type="button" aria-label="0 시작 · 사진 허용 크게 보기">⤢</button></div>
     <div class="screen shot">
       <div class="sb"><span>9:41</span><span><i class="sig"></i><i class="bat"></i></span></div>
@@ -333,9 +357,7 @@ dialog#lb::backdrop{background:rgba(6,7,8,.82);backdrop-filter:blur(3px);overflo
       </div>
     </div>
   </article>
-
-  <!-- 1 -->
-  <article class="frame" data-title="1 홈 · 일본 랜드마크 지도">
+<article id="f1" class="frame" data-title="1 홈 · 일본 랜드마크 지도">
     <div class="fh"><span class="t">1 홈 · 일본 랜드마크 지도</span><button class="zoom" type="button" aria-label="1 홈 · 일본 랜드마크 지도 크게 보기">⤢</button></div>
     <div class="screen dark shot">
       <div class="sb"><span>9:41</span><span><i class="sig"></i><i class="bat"></i></span></div>
@@ -376,9 +398,7 @@ dialog#lb::backdrop{background:rgba(6,7,8,.82);backdrop-filter:blur(3px);overflo
       </nav>
     </div>
   </article>
-
-  <!-- 2 -->
-  <article class="frame" data-title="2 방문 지역 · 추억 리플레이">
+<article id="f2" class="frame" data-title="2 방문 지역 · 추억 리플레이">
     <div class="fh"><span class="t">2 방문 지역 · 추억 리플레이</span><button class="zoom" type="button" aria-label="2 방문 지역 · 추억 리플레이 크게 보기">⤢</button></div>
     <div class="screen shot">
       <div class="sb"><span>9:41</span><span><i class="sig"></i><i class="bat"></i></span></div>
@@ -438,60 +458,8 @@ dialog#lb::backdrop{background:rgba(6,7,8,.82);backdrop-filter:blur(3px);overflo
       </div>
     </div>
   </article>
-
-  <!-- Board A -->
-  <article class="frame" data-title="사진이 지도가 될 때">
-    <div class="fh"><span class="t">사진이 지도가 될 때</span><button class="zoom" type="button" aria-label="사진이 지도가 될 때 크게 보기">⤢</button></div>
-    <div class="board shot">
-      <h2>사진이 지도가 될 때</h2>
-      <p class="lead-txt">사진은 서버로 올리지 않고 폰 안에서만 읽습니다. 위치가 없거나 스쳐 지나간 곳은 억지로 켜지 않습니다.</p>
-
-      <div class="sec">사진 한 장이 지나는 길</div>
-      <div class="flow">
-        <div class="step"><div class="n">1</div><b>사진 허용</b><span>전체 또는 선택한 사진. 로그인 없음</span></div>
-        <div class="arrow">›</div>
-        <div class="step"><div class="n">2</div><b>로컬 EXIF 스캔</b><span>날짜·위치만 읽고 원본은 열지 않음</span></div>
-        <div class="arrow">›</div>
-        <div class="step hl"><div class="n">3</div><b>노이즈·경유 제외</b><span>스크린샷·공항·신칸센은 따로 분리</span></div>
-        <div class="arrow">›</div>
-        <div class="step hl"><div class="n">4</div><b>랜드마크 해금</b><span>지역이 켜진 뒤 연출은 지역당 한 번</span></div>
-        <div class="arrow">›</div>
-        <div class="step"><div class="n">5</div><b>기기 저장</b><span>폰 안에 먼저 저장. 보내는 서버 없음</span></div>
-      </div>
-      <p class="note"><b>애매하면 켜지 않습니다.</b> 틀린 해금은 없는 해금보다 나쁩니다. 확실하지 않은 사진은 정리함으로 보냅니다.</p>
-
-      <div class="rules">
-        <div class="rule"><div class="k">규칙 1</div><h3>GPS 없는 사진</h3>
-          <p>카톡에서 저장한 사진, 스크린샷은 자동으로 켜지 않습니다. 정리함에서 도시 이름을 검색해 2탭이면 추가됩니다.</p>
-          <span class="chip">정리함 · 도시 검색 2탭</span></div>
-        <div class="rule"><div class="k">규칙 2</div><h3>공항·신칸센 경유지</h3>
-          <p>공항 근처 사진뿐이거나 체류 30분 미만·사진 1~2장이면 경유 후보로 따로 둡니다. ‘지나쳤어요 / 다녀왔어요’ 1탭으로 정합니다.</p>
-          <span class="chip">지바 · 사진 1장 · 12분 → 경유 후보</span></div>
-        <div class="rule"><div class="k">규칙 3</div><h3>대용량·iCloud 사진</h3>
-          <p>5만 장이어도 원본을 받지 않고 메타데이터만 읽어 빠르게 훑습니다. 중간에 앱이 꺼져도 다음에 이어서 끝냅니다.</p>
-          <span class="chip">50,000장 · 이어서 스캔</span></div>
-        <div class="rule"><div class="k">규칙 4</div><h3>경계·프라이버시</h3>
-          <p>독도 좌표와 바다 위 애매한 좌표는 일본 지역으로 세지 않습니다. 9:16 카드를 저장할 때 원본 GPS 위치정보는 자동으로 지웁니다.</p>
-          <span class="chip">카드 저장 · GPS 삭제</span></div>
-      </div>
-
-      <div class="principle">
-        <h4>화면 원칙</h4>
-        <p>해금 연출은 지역당 한 번, 12초 안에 끝나고 언제든 건너뛸 수 있습니다. 소리와 진동은 무음 스위치와 앱 설정을 따릅니다.<br>
-        자동으로 켜진 곳은 언제든 끌 수 있고, 직접 고친 기록은 사진을 다시 읽어도 그대로 남습니다.</p>
-        <h4 style="margin-top:12px">참고 환율 원칙</h4>
-        <p>하루 한 번 참고 환율만 받으며, 사진·위치·기기 정보는 서버로 보내지 않습니다. 환율은 홈 한 줄로만 보여 줍니다.</p>
-      </div>
-    </div>
-  </article>
-</section>
-
-<!-- ═════════════ ROW 2 ═════════════ -->
-<section class="row" aria-label="핵심 화면 3~6과 차별점·알리는 순서">
-
-  <!-- 3 -->
-  <article class="frame" data-title="3 안 가본 곳 · 실루엣">
-    <div class="fh"><span class="t">3 안 가본 곳 · 실루엣</span><button class="zoom" type="button" aria-label="3 안 가본 곳 · 실루엣 크게 보기">⤢</button></div>
+<article id="f3" class="frame" data-title="3 안 가본 곳 · 실루엣 & 각도 팁">
+    <div class="fh"><span class="t">3 안 가본 곳 · 실루엣 & 각도 팁</span><button class="zoom" type="button" aria-label="3 안 가본 곳 · 실루엣 & 각도 팁 크게 보기">⤢</button></div>
     <div class="screen shot">
       <div style="position:relative;height:178px;overflow:hidden;color:#e4efec;background:#0d2630">
         <img class="img" src="photo-kagawa-sea.jpg" alt="" style="position:absolute;inset:-8px;width:calc(100% + 16px);height:calc(100% + 16px);filter:blur(3.5px) saturate(.75) brightness(.72);border-radius:0">
@@ -537,9 +505,56 @@ dialog#lb::backdrop{background:rgba(6,7,8,.82);backdrop-filter:blur(3px);overflo
       </div>
     </div>
   </article>
+<article id="boardA" class="frame" data-title="사진이 지도가 될 때">
+    <div class="fh"><span class="t">사진이 지도가 될 때</span><button class="zoom" type="button" aria-label="사진이 지도가 될 때 크게 보기">⤢</button></div>
+    <div class="board shot">
+      <h2>사진이 지도가 될 때</h2>
+      <p class="lead-txt">사진은 서버로 올리지 않고 폰 안에서만 읽습니다. 위치가 없거나 스쳐 지나간 곳은 억지로 켜지 않습니다.</p>
 
-  <!-- 4 -->
-  <article class="frame" data-title="4 정리함 · 위치 보정">
+      <div class="sec">사진 한 장이 지나는 길</div>
+      <div class="flow">
+        <div class="step"><div class="n">1</div><b>사진 허용</b><span>전체 또는 선택한 사진. 로그인 없음</span></div>
+        <div class="arrow">›</div>
+        <div class="step"><div class="n">2</div><b>로컬 EXIF 스캔</b><span>날짜·위치만 읽고 원본은 열지 않음</span></div>
+        <div class="arrow">›</div>
+        <div class="step hl"><div class="n">3</div><b>노이즈·경유 제외</b><span>스크린샷·공항·신칸센은 따로 분리</span></div>
+        <div class="arrow">›</div>
+        <div class="step hl"><div class="n">4</div><b>랜드마크 해금</b><span>지역이 켜진 뒤 연출은 지역당 한 번</span></div>
+        <div class="arrow">›</div>
+        <div class="step"><div class="n">5</div><b>기기 저장</b><span>폰 안에 먼저 저장. 보내는 서버 없음</span></div>
+      </div>
+      <p class="note"><b>애매하면 켜지 않습니다.</b> 틀린 해금은 없는 해금보다 나쁩니다. 확실하지 않은 사진은 정리함으로 보냅니다.</p>
+
+      <div class="rules">
+        <div class="rule"><div class="k">규칙 1</div><h3>GPS 없는 사진</h3>
+          <p>카톡에서 저장한 사진, 스크린샷은 자동으로 켜지 않습니다. 정리함에서 도시 이름을 검색해 2탭이면 추가됩니다.</p>
+          <span class="chip">정리함 · 도시 검색 2탭</span></div>
+        <div class="rule"><div class="k">규칙 2</div><h3>공항·신칸센 경유지</h3>
+          <p>공항 근처 사진뿐이거나 체류 30분 미만·사진 1~2장이면 경유 후보로 따로 둡니다. ‘지나쳤어요 / 다녀왔어요’ 1탭으로 정합니다.</p>
+          <span class="chip">지바 · 사진 1장 · 12분 → 경유 후보</span></div>
+        <div class="rule"><div class="k">규칙 3</div><h3>대용량·iCloud 사진</h3>
+          <p>5만 장이어도 원본을 받지 않고 메타데이터만 읽어 빠르게 훑습니다. 중간에 앱이 꺼져도 다음에 이어서 끝냅니다.</p>
+          <span class="chip">50,000장 · 이어서 스캔</span></div>
+        <div class="rule"><div class="k">규칙 4</div><h3>경계·프라이버시</h3>
+          <p>독도 좌표와 바다 위 애매한 좌표는 일본 지역으로 세지 않습니다. 9:16 카드를 저장할 때 원본 GPS 위치정보는 자동으로 지웁니다.</p>
+          <span class="chip">카드 저장 · GPS 삭제</span></div>
+      </div>
+
+      <div class="principle">
+        <h4>화면 원칙</h4>
+        <p>해금 연출은 지역당 한 번, 12초 안에 끝나고 언제든 건너뛸 수 있습니다. 소리와 진동은 무음 스위치와 앱 설정을 따릅니다.<br>
+        자동으로 켜진 곳은 언제든 끌 수 있고, 직접 고친 기록은 사진을 다시 읽어도 그대로 남습니다.</p>
+        <h4 style="margin-top:12px">참고 환율 원칙</h4>
+        <p>하루 한 번 참고 환율만 받으며, 사진·위치·기기 정보는 서버로 보내지 않습니다. 환율은 홈 한 줄로만 보여 줍니다.</p>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- ═════════════ ROW 2: 보정 · 소셜 공유 · 추억첩 · 도감 · 마이페이지 + 전략 보드 ═════════════ -->
+<div style="font-size:12px;font-weight:800;color:#f3c15b;letter-spacing:.08em;margin:18px 0 10px">FLOW 2 · 위치 보정 → 9:16 슬라이드 소셜 공유 · 추억 사진첩 · 뱃지 도감 · 마이페이지</div>
+<section class="row" aria-label="유저 플로우 2행: 4~8 화면과 차별점·마케팅 보드">
+<article id="f4" class="frame" data-title="4 정리함 · 위치 보정">
     <div class="fh"><span class="t">4 정리함 · 위치 보정</span><button class="zoom" type="button" aria-label="4 정리함 · 위치 보정 크게 보기">⤢</button></div>
     <div class="screen shot">
       <div class="sb"><span>9:41</span><span><i class="sig"></i><i class="bat"></i></span></div>
@@ -595,9 +610,7 @@ dialog#lb::backdrop{background:rgba(6,7,8,.82);backdrop-filter:blur(3px);overflo
       </nav>
     </div>
   </article>
-
-  <!-- 5 -->
-  <article class="frame" data-title="5 9:16 슬라이드 카드 · 소셜 공유">
+<article id="f5" class="frame" data-title="5 9:16 슬라이드 카드 · 소셜 공유">
     <div class="fh"><span class="t">5 9:16 슬라이드 카드 · 소셜 공유</span><button class="zoom" type="button" aria-label="5 9:16 슬라이드 카드 · 소셜 공유 크게 보기">⤢</button></div>
     <div class="screen shot">
       <div class="sb"><span>9:41</span><span><i class="sig"></i><i class="bat"></i></span></div>
@@ -647,68 +660,8 @@ dialog#lb::backdrop{background:rgba(6,7,8,.82);backdrop-filter:blur(3px);overflo
       </div>
     </div>
   </article>
-
-  <!-- 6 -->
-  <article class="frame" data-title="6 내 여행 · 뱃지 도감">
-    <div class="fh"><span class="t">6 내 여행 · 뱃지 도감</span><button class="zoom" type="button" aria-label="6 내 여행 · 뱃지 도감 크게 보기">⤢</button></div>
-    <div class="screen shot">
-      <div class="sb"><span>9:41</span><span><i class="sig"></i><i class="bat"></i></span></div>
-      <div class="body">
-        <div class="row2" style="height:26px"><div class="h-l">내 여행</div><span class="tiny">사진 412장에서 찾음</span></div>
-        <div class="gap6"></div>
-        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px">
-          <div class="box" style="padding:7px 8px"><div class="tiny">방문 지역</div><b style="font-size:13px">8<span class="tiny"> / 47</span></b></div>
-          <div class="box" style="padding:7px 8px"><div class="tiny">랜드마크</div><b style="font-size:13px">8</b></div>
-          <div class="box" style="padding:7px 8px"><div class="tiny">여행</div><b style="font-size:13px">4</b></div>
-        </div>
-        <div class="gap8"></div>
-        <div class="row2"><div class="h-m" style="font-size:9.5px;color:var(--sub)">랜드마크 도감</div><span class="tiny">열림 8 · 잠김 3</span></div>
-        <div class="gap4"></div>
-        <div class="dex">
-          <div class="dex-i"><img class="img" src="art-tokyo-tower.jpg" alt="도쿄타워 해금 디오라마" style="object-position:50% 42%"><span>도쿄타워 · 2023.04 열림</span></div>
-          <div class="dex-i locked"><img class="img" src="art-fuji-locked.jpg" alt="후지산 잠김 디오라마" style="object-position:50% 48%"><span>후지산 · 잠김</span></div>
-        </div>
-        <div class="gap8"></div>
-        <div class="h-m" style="font-size:9.5px;color:var(--sub)">지방 완주</div>
-        <div class="gap4"></div>
-        <div style="display:flex;flex-direction:column;gap:4px">
-          <div class="prog"><span>간사이</span><div class="seg"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div><b>4/7</b></div>
-          <div class="prog"><span>간토</span><div class="seg"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div><b>2/7</b></div>
-          <div class="prog"><span>규슈</span><div class="seg"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div><b>1/7</b></div>
-        </div>
-        <div class="gap8"></div>
-        <div class="h-m" style="font-size:9.5px;color:var(--sub)">사계절 일본 도장</div>
-        <div class="gap4"></div>
-        <div class="season">
-          <div class="on">봄<small>2025.03 후쿠오카</small></div>
-          <div class="on">여름<small>2022.07 오키나와</small></div>
-          <div class="on">가을<small>2024.11 교토</small></div>
-          <div class="off">겨울<small>잠김</small></div>
-        </div>
-        <div class="gap8"></div>
-        <div class="box" style="padding:7px 10px">
-          <div class="row2"><b style="font-size:9.5px">위시 달성</b><span class="tag">찜 → 다녀옴 1</span></div>
-          <div class="tiny" style="margin-top:3px">후쿠오카 · 찜한 지 94일 만에 다녀옴 · 진행 중 3곳</div>
-        </div>
-        <div class="gap6"></div>
-        <div class="box" style="padding:2px 10px">
-          <div class="row2" style="padding:6px 0;border-bottom:1px solid var(--line)"><div><b>여행별 기록 · 4번</b><div class="tiny">2025.03 후쿠오카 외 3건</div></div><span class="tiny">›</span></div>
-          <div class="row2" style="padding:6px 0"><div><b>기록 파일 내보내기</b><div class="tiny">사진은 빼고 기록만 파일로 저장</div></div><span class="tiny">›</span></div>
-        </div>
-        <div class="spacer"></div>
-      </div>
-      <nav class="tabbar" aria-hidden="true">
-        <span class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>지도</span>
-        <span class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 2h6l1-2h5"/></svg>정리함<span class="dot">2</span></span>
-        <span class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M9 16h6"/></svg>카드</span>
-        <span class="tab on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3"/></svg>내 여행</span>
-      </nav>
-    </div>
-  </article>
-
-  <!-- 7 과거 추억 사진첩 -->
-  <article class="frame" data-title="7 과거 추억 사진첩 · 리플레이">
-    <div class="fh"><span class="t">7 과거 추억 사진첩 · 리플레이</span><button class="zoom" type="button" aria-label="7 과거 추억 사진첩 · 리플레이 크게 보기">⤢</button></div>
+<article id="f6" class="frame" data-title="6 과거 추억 사진첩 · 리플레이">
+    <div class="fh"><span class="t">6 과거 추억 사진첩 · 리플레이</span><button class="zoom" type="button" aria-label="6 과거 추억 사진첩 · 리플레이 크게 보기">⤢</button></div>
     <div class="screen shot">
       <div class="sb"><span>9:41</span><span><i class="sig"></i><i class="bat"></i></span></div>
       <div class="body">
@@ -773,9 +726,140 @@ dialog#lb::backdrop{background:rgba(6,7,8,.82);backdrop-filter:blur(3px);overflo
       </nav>
     </div>
   </article>
+<article id="f7" class="frame" data-title="7 뱃지 도감 · 내 기록">
+    <div class="fh"><span class="t">7 뱃지 도감 · 내 기록</span><button class="zoom" type="button" aria-label="7 뱃지 도감 · 내 기록 크게 보기">⤢</button></div>
+    <div class="screen shot">
+      <div class="sb"><span>9:41</span><span><i class="sig"></i><i class="bat"></i></span></div>
+      <div class="body">
+        <div class="row2" style="height:26px"><div class="h-l">내 여행</div><span class="tiny">사진 412장에서 찾음</span></div>
+        <div class="gap6"></div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px">
+          <div class="box" style="padding:7px 8px"><div class="tiny">방문 지역</div><b style="font-size:13px">8<span class="tiny"> / 47</span></b></div>
+          <div class="box" style="padding:7px 8px"><div class="tiny">랜드마크</div><b style="font-size:13px">8</b></div>
+          <div class="box" style="padding:7px 8px"><div class="tiny">여행</div><b style="font-size:13px">4</b></div>
+        </div>
+        <div class="gap8"></div>
+        <div class="row2"><div class="h-m" style="font-size:9.5px;color:var(--sub)">랜드마크 도감</div><span class="tiny">열림 8 · 잠김 3</span></div>
+        <div class="gap4"></div>
+        <div class="dex">
+          <div class="dex-i"><img class="img" src="art-tokyo-tower.jpg" alt="도쿄타워 해금 디오라마" style="object-position:50% 42%"><span>도쿄타워 · 2023.04 열림</span></div>
+          <div class="dex-i locked"><img class="img" src="art-fuji-locked.jpg" alt="후지산 잠김 디오라마" style="object-position:50% 48%"><span>후지산 · 잠김</span></div>
+        </div>
+        <div class="gap8"></div>
+        <div class="h-m" style="font-size:9.5px;color:var(--sub)">지방 완주</div>
+        <div class="gap4"></div>
+        <div style="display:flex;flex-direction:column;gap:4px">
+          <div class="prog"><span>간사이</span><div class="seg"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div><b>4/7</b></div>
+          <div class="prog"><span>간토</span><div class="seg"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div><b>2/7</b></div>
+          <div class="prog"><span>규슈</span><div class="seg"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div><b>1/7</b></div>
+        </div>
+        <div class="gap8"></div>
+        <div class="h-m" style="font-size:9.5px;color:var(--sub)">사계절 일본 도장</div>
+        <div class="gap4"></div>
+        <div class="season">
+          <div class="on">봄<small>2025.03 후쿠오카</small></div>
+          <div class="on">여름<small>2022.07 오키나와</small></div>
+          <div class="on">가을<small>2024.11 교토</small></div>
+          <div class="off">겨울<small>잠김</small></div>
+        </div>
+        <div class="gap8"></div>
+        <div class="box" style="padding:7px 10px">
+          <div class="row2"><b style="font-size:9.5px">위시 달성</b><span class="tag">찜 → 다녀옴 1</span></div>
+          <div class="tiny" style="margin-top:3px">후쿠오카 · 찜한 지 94일 만에 다녀옴 · 진행 중 3곳</div>
+        </div>
+        <div class="gap6"></div>
+        <div class="box" style="padding:2px 10px">
+          <div class="row2" style="padding:6px 0;border-bottom:1px solid var(--line)"><div><b>여행별 기록 · 4번</b><div class="tiny">2025.03 후쿠오카 외 3건</div></div><span class="tiny">›</span></div>
+          <div class="row2" style="padding:6px 0"><div><b>기록 파일 내보내기</b><div class="tiny">사진은 빼고 기록만 파일로 저장</div></div><span class="tiny">›</span></div>
+        </div>
+        <div class="spacer"></div>
+      </div>
+      <nav class="tabbar" aria-hidden="true">
+        <span class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>지도</span>
+        <span class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 2h6l1-2h5"/></svg>정리함<span class="dot">2</span></span>
+        <span class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M9 16h6"/></svg>카드</span>
+        <span class="tab on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3"/></svg>내 여행</span>
+      </nav>
+    </div>
+  </article>
+  <!-- 8 마이페이지 · 설정 -->
+  <article id="f8" class="frame" data-title="8 마이페이지 · 설정">
+    <div class="fh"><span class="t">8 마이페이지 · 설정</span><button class="zoom" type="button" aria-label="8 마이페이지 · 설정 크게 보기">⤢</button></div>
+    <div class="screen shot">
+      <div class="sb"><span>9:41</span><span><i class="sig"></i><i class="bat"></i></span></div>
+      <div class="body">
+        <div class="row2" style="height:26px"><div class="h-l">마이페이지</div><span class="tag">온디바이스</span></div>
+        <div class="gap8"></div>
 
-  <!-- Board B -->
-  <article class="frame" data-title="어떻게 이기고, 어떻게 알릴까">
+        <!-- Profile / Local Mode Card -->
+        <div style="background:#07141a;color:#eef6f3;border-radius:12px;padding:10px 12px;display:flex;align-items:center;gap:10px">
+          <img src="trippic-logo.jpg" alt="" style="width:38px;height:38px;border-radius:10px;flex-shrink:0">
+          <div style="flex:1">
+            <div style="font-size:10.5px;font-weight:800;color:#fff">내 일본 아카이브</div>
+            <div style="font-size:8px;color:#9eb8b0;margin-top:2px">비로그인 로컬 모드 · 8/47 방문 · 사진 412장</div>
+          </div>
+          <span style="font-size:8px;padding:2px 6px;border-radius:999px;background:rgba(127,227,192,.18);color:#7fe3c0;font-weight:700">서버 전송 0%</span>
+        </div>
+        <div class="gap10"></div>
+
+        <!-- Section 1: 사진 & 스캔 -->
+        <div class="h-m" style="font-size:9px;color:var(--sub)">사진 · 스캔 관리</div>
+        <div class="gap4"></div>
+        <div class="box" style="padding:2px 10px">
+          <div class="row2" style="padding:7px 0;border-bottom:1px solid var(--line)">
+            <div><b>사진 접근 권한</b><div class="tiny">전체 사진 허용됨 · iOS 설정에서 변경</div></div>
+            <span class="tag">허용됨</span>
+          </div>
+          <div class="row2" style="padding:7px 0">
+            <div><b>갤러리 다시 스캔</b><div class="tiny">직접 고친 지역·경유 기록은 유지돼요</div></div>
+            <span class="tiny">실행 ›</span>
+          </div>
+        </div>
+        <div class="gap8"></div>
+
+        <!-- Section 2: 화면 · 연출 설정 -->
+        <div class="h-m" style="font-size:9px;color:var(--sub)">연출 · 대시보드 설정</div>
+        <div class="gap4"></div>
+        <div class="box" style="padding:2px 10px">
+          <div class="row2" style="padding:6px 0;border-bottom:1px solid var(--line)">
+            <div><b>해금 사운드 · 햅틱</b><div class="tiny">랜드마크 켜질 때 효과음과 진동</div></div>
+            <span class="sw" role="img" aria-label="켜짐"></span>
+          </div>
+          <div class="row2" style="padding:6px 0">
+            <div><b>홈 엔화 참고 띠</b><div class="tiny">하루 1회 참고 환율 표시 (개인정보 전송 없음)</div></div>
+            <span class="sw" role="img" aria-label="켜짐"></span>
+          </div>
+        </div>
+        <div class="gap8"></div>
+
+        <!-- Section 3: 백업 & 초기화 -->
+        <div class="h-m" style="font-size:9px;color:var(--sub)">내 기록 백업 · 정보</div>
+        <div class="gap4"></div>
+        <div class="box" style="padding:2px 10px">
+          <div class="row2" style="padding:6px 0;border-bottom:1px solid var(--line)">
+            <div><b>기록 파일 내보내기 / 가져오기</b><div class="tiny">방문·위시·뱃지 JSON 백업 (기기 변경 대비)</div></div>
+            <span class="tiny">›</span>
+          </div>
+          <div class="row2" style="padding:6px 0;border-bottom:1px solid var(--line)">
+            <div><b>프라이버시 · 출처 안내</b><div class="tiny">Natural Earth 경계 · Frankfurter 환율</div></div>
+            <span class="tiny">›</span>
+          </div>
+          <div class="row2" style="padding:6px 0">
+            <div><b style="color:#b83b3b">이 기기 기록 초기화</b><div class="tiny">원본 사진은 지워지지 않아요</div></div>
+            <span class="tiny">›</span>
+          </div>
+        </div>
+        <div class="spacer"></div>
+      </div>
+      <nav class="tabbar" aria-hidden="true">
+        <span class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>지도</span>
+        <span class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 15l-5-5-6 6-3-3-4 4"/></svg>추억첩</span>
+        <span class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M9 16h6"/></svg>카드</span>
+        <span class="tab on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20c1.5-4 12.5-4 14 0"/></svg>마이</span>
+      </nav>
+    </div>
+  </article>
+<article id="boardB" class="frame" data-title="어떻게 이기고, 어떻게 알릴까">
     <div class="fh"><span class="t">어떻게 이기고, 어떻게 알릴까</span><button class="zoom" type="button" aria-label="어떻게 이기고, 어떻게 알릴까 크게 보기">⤢</button></div>
     <div class="board shot">
       <h2>어떻게 이기고, 어떻게 알릴까</h2>
@@ -816,7 +900,8 @@ dialog#lb::backdrop{background:rgba(6,7,8,.82);backdrop-filter:blur(3px);overflo
     </div>
   </article>
 </section>
-</div>
+
+</div><!-- .sheet -->
 
 <dialog id="lb" closedby="any" aria-labelledby="lbTitle">
   <div class="lb-head"><span id="lbTitle"></span><span class="lb-hint">← → 다른 화면 · ESC 닫기</span><button class="lb-x" type="button" aria-label="닫기">✕</button></div>
