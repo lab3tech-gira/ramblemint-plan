@@ -253,9 +253,17 @@ dialog#lb::backdrop{background:rgba(6,7,8,.82);backdrop-filter:blur(3px);overflo
 <body>
 <div class="sheet">
 <header class="top">
-  <div>
-    <h1>램블민트 · 사진으로 켜는 나만의 일본 랜드마크 지도</h1>
-    <p>앱 기획 스토리보드 v0.2 · 2026.12.07 · 화면은 설계 시안이며 실제 빌드 화면이 아닙니다 · 디오라마 이미지는 컨셉 아트입니다</p>
+  <div style="display:flex;align-items:center;gap:14px">
+    <svg viewBox="0 0 64 64" width="44" height="44" style="flex-shrink:0" aria-label="RambleMint 앱 아이콘">
+      <rect x="2" y="2" width="60" height="60" rx="15" fill="#07141a" stroke="#7fe3c0" stroke-width="2.2"/>
+      <circle cx="32" cy="30" r="16" fill="rgba(127,227,192,0.14)"/>
+      <path d="M32 13 C23.5 13 17 19.6 17 28 C17 38.5 32 51 32 51 C32 51 47 38.5 47 28 C47 19.6 40.5 13 32 13 Z" fill="none" stroke="#7fe3c0" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M32 20 L34.6 26.4 L41 29 L34.6 31.6 L32 38 L29.4 31.6 L23 29 L29.4 26.4 Z" fill="#f3c15b"/>
+    </svg>
+    <div>
+      <h1>Ramble<span style="color:#7fe3c0">Mint</span> · 사진으로 켜는 나만의 일본 랜드마크 지도</h1>
+      <p>앱 기획 스토리보드 v0.3 · 2026.12.07 · 화면은 설계 시안이며 실제 빌드 화면이 아닙니다 · 디오라마 이미지는 컨셉 아트입니다</p>
+    </div>
   </div>
   <div class="tools">
     <a href="plan.html" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:8px;background:#7fe3c0;color:#07141a;font-weight:700;font-size:13px;text-decoration:none;margin-right:8px;">기획서 전문 보기 (6p)</a><a href="plan.pdf" download style="display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:8px;background:#1e2326;color:#d6e7e1;border:1px solid #30383d;font-weight:600;font-size:13px;text-decoration:none;margin-right:8px;">PDF</a><button class="print-btn" type="button" onclick="window.print()">
@@ -264,6 +272,33 @@ dialog#lb::backdrop{background:rgba(6,7,8,.82);backdrop-filter:blur(3px);overflo
     </button>
   </div>
 </header>
+
+<!-- Brand Identity Strip -->
+<section style="display:grid;grid-template-columns:1.15fr 1.1fr 1.25fr;gap:14px;margin-bottom:26px;padding:14px 18px;border-radius:14px;background:#191b1e;border:1px solid #272b30;color:#d6e3df;font-size:12px" aria-label="브랜드 및 로고 아이덴티티 정의">
+  <div>
+    <div style="font-size:10.5px;font-weight:700;color:#7fe3c0;letter-spacing:.08em;margin-bottom:5px">BRAND &amp; LOGO IDENTITY</div>
+    <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:3px">Ramble(발길 닿는 여행) + Mint(켜지는 불빛)</div>
+    <div style="color:#99a8a4;line-height:1.45">시끄러운 게임·랭킹 앱이 아닌, 밤에 사진첩을 펼쳤을 때 차분하게 불이 켜지는 개인 일본 아카이브.</div>
+  </div>
+  <div>
+    <div style="font-size:10.5px;font-weight:700;color:#7fe3c0;letter-spacing:.08em;margin-bottom:6px">COLOR SYSTEM &amp; TYPE</div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:5px">
+      <span style="display:inline-flex;align-items:center;gap:5px;padding:3px 7px;border-radius:6px;background:#111315;border:1px solid #2b3036;font-size:11px"><i style="width:10px;height:10px;border-radius:3px;background:#07141a;border:1px solid #35505a"></i>#07141A 바탕</span>
+      <span style="display:inline-flex;align-items:center;gap:5px;padding:3px 7px;border-radius:6px;background:#111315;border:1px solid #2b3036;font-size:11px"><i style="width:10px;height:10px;border-radius:3px;background:#7fe3c0"></i>#7FE3C0 점등</span>
+      <span style="display:inline-flex;align-items:center;gap:5px;padding:3px 7px;border-radius:6px;background:#111315;border:1px solid #2b3036;font-size:11px"><i style="width:10px;height:10px;border-radius:3px;background:#f3c15b"></i>#F3C15B 2회·조명</span>
+      <span style="display:inline-flex;align-items:center;gap:5px;padding:3px 7px;border-radius:6px;background:#111315;border:1px solid #2b3036;font-size:11px"><i style="width:10px;height:10px;border-radius:3px;background:#56ccf2"></i>#56CCF2 미방문</span>
+    </div>
+    <div style="color:#99a8a4;font-size:11px">폰트: Pretendard (숫자 tabular-nums) · 9:16 카드 하단 워드마크 고정</div>
+  </div>
+  <div>
+    <div style="font-size:10.5px;font-weight:700;color:#7fe3c0;letter-spacing:.08em;margin-bottom:5px">BRAND DIRECTION · 3 PILLARS</div>
+    <div style="color:#cfdcd8;line-height:1.5;font-size:11.5px">
+      <b>① 조용한 수집가</b> (랭킹 없이 내 지방 완주·사계절·위시)<br>
+      <b>② 현장 감각</b> (실사·촬영 각도 팁·엔화 참고 띠)<br>
+      <b>③ 절제된 공유</b> (슬라이드 카드 소셜 원탭 공유 · 과장 카피 금지)
+    </div>
+  </div>
+</section>
 
 <!-- ═════════════ ROW 1 ═════════════ -->
 <section class="row" aria-label="핵심 화면 0~2와 스캔 규칙">
