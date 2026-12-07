@@ -305,6 +305,8 @@ dialog#lb::backdrop{background:rgba(6,7,8,.82);backdrop-filter:blur(3px);overflo
   <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px">
     <a href="#f0" style="padding:7px 11px;border-radius:9px;background:#0e222b;border:1px solid #2a4854;color:#e9f5f1;text-decoration:none;font-weight:700">0 시작 · 권한</a>
     <span style="color:#7fe3c0;font-weight:800">→</span>
+    <a href="#f0b" style="padding:7px 11px;border-radius:9px;background:#10292d;border:1px solid #48b896;color:#a5f0d4;text-decoration:none;font-weight:700">0-B 갤러리 자동 스캔</a>
+    <span style="color:#7fe3c0;font-weight:800">→</span>
     <a href="#f1" style="padding:7px 12px;border-radius:9px;background:#0b2a26;border:1.5px solid #7fe3c0;color:#7fe3c0;text-decoration:none;font-weight:800">1 홈 · 랜드마크 지도 (허브)</a>
     <span style="color:#7fe3c0;font-weight:800">→</span>
     <div style="display:inline-flex;gap:6px;padding:5px 8px;border-radius:10px;background:#111417;border:1px dashed #354048;align-items:center;flex-wrap:wrap">
@@ -351,12 +353,89 @@ dialog#lb::backdrop{background:rgba(6,7,8,.82);backdrop-filter:blur(3px);overflo
           <span class="tag gray">사진 접근</span><span>전체 또는 선택한 사진만 허용해도 돼요</span>
         </div>
         <div class="spacer"></div>
-        <button class="btn pri" type="button" tabindex="-1">갤러리 사진으로 시작하기</button>
+        <button class="btn pri" type="button" tabindex="-1">갔다 온 곳 찾아보기</button>
         <div class="gap8"></div>
         <p class="tiny" style="text-align:center">위치 없는 사진은 직접 고를 수 있어요</p>
       </div>
     </div>
   </article>
+
+  <!-- 0-B 갤러리 자동 스캔 -->
+  <article id="f0b" class="frame" data-title="0-B 갤러리 자동 스캔">
+    <div class="fh"><span class="t">0-B 갤러리 자동 스캔</span><button class="zoom" type="button" aria-label="0-B 갤러리 자동 스캔 크게 보기">⤢</button></div>
+    <div class="screen shot" style="background:#07141a;color:#eef6f3">
+      <div class="sb" style="color:#9eb8b0"><span>9:41</span><span><i class="sig"></i><i class="bat"></i></span></div>
+      <div class="body">
+        <div class="row2" style="height:24px">
+          <span style="font-size:9px;color:#7fe3c0;font-weight:700">폰 안에서만 스캔 중</span>
+          <span style="font-size:9px;color:#8fa8a1">건너뛰기</span>
+        </div>
+        <div class="gap6"></div>
+        <div style="font-size:15px;font-weight:800;line-height:1.28;letter-spacing:-.02em">다녀온 일본을<br><span style="color:#7fe3c0">찾고 있어요</span></div>
+        <div class="gap8"></div>
+
+        <!-- 3 Live Scan Counters -->
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px">
+          <div style="background:#0e222b;border:1px solid rgba(127,227,192,.18);border-radius:9px;padding:7px 6px;text-align:center">
+            <div style="font-size:12px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums">12,480</div>
+            <div style="font-size:7.5px;color:#8fa8a1;margin-top:2px">확인한 사진</div>
+          </div>
+          <div style="background:#0e222b;border:1px solid rgba(127,227,192,.18);border-radius:9px;padding:7px 6px;text-align:center">
+            <div style="font-size:12px;font-weight:800;color:#7fe3c0;font-variant-numeric:tabular-nums">412</div>
+            <div style="font-size:7.5px;color:#8fa8a1;margin-top:2px">일본 사진</div>
+          </div>
+          <div style="background:#0e222b;border:1px solid rgba(127,227,192,.38);border-radius:9px;padding:7px 6px;text-align:center">
+            <div style="font-size:12px;font-weight:800;color:#f3c15b;font-variant-numeric:tabular-nums">8곳</div>
+            <div style="font-size:7.5px;color:#8fa8a1;margin-top:2px">발견한 지역</div>
+          </div>
+        </div>
+        <div class="gap8"></div>
+
+        <!-- Progress Bar -->
+        <div style="background:#0e222b;border-radius:999px;height:6px;overflow:hidden">
+          <div style="width:78%;height:100%;background:linear-gradient(90deg,#3ecfa0,#7fe3c0);border-radius:999px"></div>
+        </div>
+        <div class="row2" style="margin-top:4px;font-size:7.8px;color:#8fa8a1">
+          <span>메타데이터(GPS·날짜)만 읽는 중 · 78%</span>
+          <span style="color:#7fe3c0">약 2초 남음</span>
+        </div>
+        <div class="gap8"></div>
+
+        <!-- Mini Lighting Japan Map -->
+        <div class="mapwrap" style="background:#061117;border:1px solid rgba(127,227,192,.2);border-radius:12px;padding:6px 8px">
+          <div class="map" data-map="onboard"></div>
+        </div>
+        <div class="gap8"></div>
+
+        <!-- Emerging Memory Strip -->
+        <div class="row2" style="font-size:8.5px;color:#b8d0c8;font-weight:700">
+          <span>방금 찾은 추억 사진</span>
+          <span style="color:#7fe3c0;font-size:8px">자동 활성화 중</span>
+        </div>
+        <div class="gap4"></div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px">
+          <div style="position:relative;border-radius:7px;overflow:hidden;border:1px solid rgba(127,227,192,.45)">
+            <img src="photo-kyoto-gion.jpg" alt="" style="width:100%;height:54px;object-fit:cover;display:block">
+            <span style="position:absolute;left:4px;bottom:3px;font-size:7px;color:#fff;font-weight:700;text-shadow:0 1px 2px #000">24.11 교토</span>
+          </div>
+          <div style="position:relative;border-radius:7px;overflow:hidden;border:1px solid rgba(127,227,192,.45)">
+            <img src="photo-kyoto-torii.jpg" alt="" style="width:100%;height:54px;object-fit:cover;display:block">
+            <span style="position:absolute;left:4px;bottom:3px;font-size:7px;color:#fff;font-weight:700;text-shadow:0 1px 2px #000">24.11 도리이</span>
+          </div>
+          <div style="position:relative;border-radius:7px;overflow:hidden;border:1px solid rgba(243,193,91,.5)">
+            <img src="photo-kyoto-pontocho.jpg" alt="" style="width:100%;height:54px;object-fit:cover;display:block">
+            <span style="position:absolute;left:4px;bottom:3px;font-size:7px;color:#fff;font-weight:700;text-shadow:0 1px 2px #000">23.04 도쿄</span>
+          </div>
+        </div>
+        <div class="spacer"></div>
+        <div class="gap6"></div>
+        <div style="background:rgba(127,227,192,.09);border:1px solid rgba(127,227,192,.22);border-radius:9px;padding:7px 9px;font-size:7.8px;color:#b8d2ca;line-height:1.4">
+          원본 사진은 서버로 보내지 않아요. 위치(GPS)가 없는 사진이나 경유지는 스캔 후 <b>정리함</b>에서 2탭으로 고칠 수 있어요.
+        </div>
+      </div>
+    </div>
+  </article>
+
 <article id="f1" class="frame" data-title="1 홈 · 일본 랜드마크 지도">
     <div class="fh"><span class="t">1 홈 · 일본 랜드마크 지도</span><button class="zoom" type="button" aria-label="1 홈 · 일본 랜드마크 지도 크게 보기">⤢</button></div>
     <div class="screen dark shot">
