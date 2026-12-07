@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
-<title>트립픽(TripPic) 1편 릴스 시안 프리뷰 · 9:16</title>
+<title>트립픽(TripPic) 1편 릴스 시안 v2 · 9:16</title>
 <style>
   :root {
     --bg: #07141a;
@@ -24,15 +24,15 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 18px 12px 28px;
-    gap: 14px;
+    padding: 16px 12px 28px;
+    gap: 12px;
   }
   .toolbar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    gap: 8px;
+    gap: 7px;
     max-width: 420px;
   }
   .toolbar button, .toolbar a {
@@ -40,16 +40,14 @@
     color: #dbe8e4;
     border: 1px solid #2b3a42;
     border-radius: 9px;
-    padding: 7px 12px;
-    font-size: 12.5px;
+    padding: 7px 11px;
+    font-size: 12px;
     font-weight: 700;
     cursor: pointer;
     text-decoration: none;
-    transition: background .15s, border-color .15s;
   }
   .toolbar button:hover, .toolbar a:hover { background: #223039; border-color: var(--mint); }
   .toolbar button.primary { background: var(--mint); color: #07141a; border-color: var(--mint); }
-  .toolbar button.active { border-color: var(--mint); color: var(--mint); }
   body.record-mode .toolbar, body.record-mode .meta-note { display: none !important; }
   body.record-mode { padding: 0; background: #000; }
 
@@ -70,451 +68,341 @@
     width: auto;
   }
 
-  /* Honest pre-launch badge */
-  .dev-badge {
-    position: absolute;
-    top: 16px;
-    left: 14px;
-    z-index: 40;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    color: rgba(238,246,243,.9);
-    background: rgba(7,20,26,.68);
-    border: 1px solid rgba(127,227,192,.28);
-    backdrop-filter: blur(8px);
-    padding: 4px 9px;
-    border-radius: 999px;
-  }
-
-  /* Progress bar at top */
   .reel-progress {
     position: absolute;
-    top: 6px;
-    left: 12px;
-    right: 12px;
+    top: 6px; left: 12px; right: 12px;
     height: 3px;
     background: rgba(255,255,255,.18);
     border-radius: 99px;
-    z-index: 45;
+    z-index: 50;
     overflow: hidden;
   }
   .reel-progress-fill {
-    height: 100%;
-    width: 0%;
+    height: 100%; width: 0%;
     background: var(--mint);
-    transition: width 80ms linear;
+    transition: width 70ms linear;
   }
 
-  /* Native Reels Caption Overlay */
+  .dev-badge {
+    position: absolute;
+    top: 15px; left: 13px;
+    z-index: 45;
+    font-size: 10.5px; font-weight: 700;
+    color: rgba(238,246,243,.88);
+    background: rgba(7,20,26,.68);
+    border: 1px solid rgba(127,227,192,.26);
+    backdrop-filter: blur(8px);
+    padding: 3.5px 9px;
+    border-radius: 999px;
+  }
+
+  /* Clean natural Reels caption */
   .caption-box {
     position: absolute;
-    top: 14%;
-    left: 18px;
-    right: 18px;
-    z-index: 35;
+    top: 11.5%;
+    left: 16px; right: 16px;
+    z-index: 42;
     text-align: center;
     pointer-events: none;
-    transition: opacity .22s ease, transform .22s ease;
+    transition: opacity .2s ease;
   }
   .caption-main {
     display: inline-block;
-    background: rgba(7,20,26,.82);
+    background: rgba(9,16,20,.84);
     color: #fff;
-    font-size: 20px;
-    line-height: 1.32;
+    font-size: 18.5px;
+    line-height: 1.36;
     font-weight: 800;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.025em;
     padding: 8px 14px;
     border-radius: 12px;
-    box-shadow: 0 8px 24px rgba(0,0,0,.45);
+    box-shadow: 0 10px 26px rgba(0,0,0,.48);
     word-break: keep-all;
   }
-  .caption-main em {
-    font-style: normal;
-    color: var(--mint);
-  }
+  .caption-main em { font-style: normal; color: var(--mint); }
   .caption-sub {
-    margin-top: 7px;
+    margin-top: 6px;
     display: inline-block;
-    background: rgba(7,20,26,.72);
+    background: rgba(9,16,20,.74);
     color: #cde3dc;
-    font-size: 12px;
-    font-weight: 600;
-    padding: 4px 10px;
+    font-size: 11.5px; font-weight: 600;
+    padding: 3.5px 10px;
     border-radius: 999px;
     border: 1px solid rgba(127,227,192,.22);
   }
 
-  /* Scenes */
   .scene {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity .25s ease;
+    position: absolute; inset: 0;
+    opacity: 0; pointer-events: none;
+    transition: opacity .22s ease;
     overflow: hidden;
   }
   .scene.active { opacity: 1; pointer-events: auto; }
 
-  /* Scene 1: Chaos Gallery + KakaoTalk */
-  .s1 { background: #0d0e11; }
-  .ios-header {
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    padding: 46px 16px 10px;
-    background: linear-gradient(180deg, rgba(13,14,17,.96) 72%, transparent);
-    z-index: 10;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
+  /* ================= SCENE 1: Realistic Cluttered Gallery ================= */
+  .s1 { background: #0c0d10; }
+  .ios-top {
+    position: absolute; top: 0; left: 0; right: 0; z-index: 15;
+    padding: 44px 14px 10px;
+    background: linear-gradient(180deg, rgba(12,13,16,.97) 75%, transparent);
+    display: flex; justify-content: space-between; align-items: flex-end;
   }
-  .ios-header .title { font-size: 17px; font-weight: 800; color: #fff; }
-  .ios-header .count { font-size: 12px; color: #9aa3ae; font-weight: 600; }
+  .ios-top .ttl { font-size: 16px; font-weight: 800; color: #fff; }
+  .ios-top .cnt { font-size: 11.5px; color: #8c96a3; font-weight: 600; }
 
-  .gallery-scroll {
+  .scroll-date-pill {
     position: absolute;
-    top: 80px; left: 0; right: 0;
+    right: 12px; top: 44%;
+    z-index: 25;
+    background: rgba(255,255,255,.92);
+    color: #111;
+    font-size: 11.5px; font-weight: 800;
+    padding: 5px 10px;
+    border-radius: 999px;
+    box-shadow: 0 6px 18px rgba(0,0,0,.45);
+  }
+
+  .clutter-grid {
+    position: absolute; top: 76px; left: 0; right: 0;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 3px;
-    padding: 0 3px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    padding: 0 2px;
     transform: translateY(0);
   }
-  .s1.active .gallery-scroll {
-    animation: franticScroll 2.8s cubic-bezier(.35,.05,.45,.98) forwards;
+  .s1.active .clutter-grid {
+    animation: searchScroll 3.1s cubic-bezier(.32,.05,.38,.98) forwards;
   }
-  @keyframes franticScroll {
+  @keyframes searchScroll {
     0% { transform: translateY(0); }
-    35% { transform: translateY(-280px); }
-    65% { transform: translateY(-120px); }
-    100% { transform: translateY(-480px); }
+    42% { transform: translateY(-380px); }
+    62% { transform: translateY(-290px); }
+    100% { transform: translateY(-640px); }
   }
-  .g-tile {
+  .c-tile {
     aspect-ratio: 1 / 1;
-    background-size: cover;
-    background-position: center;
     position: relative;
     overflow: hidden;
-    background-color: #1c2026;
-  }
-  .g-tile .date-tag {
-    position: absolute;
-    bottom: 4px; left: 4px;
-    font-size: 9px;
-    font-weight: 700;
-    background: rgba(0,0,0,.62);
-    color: #fff;
-    padding: 2px 5px;
-    border-radius: 4px;
-  }
-
-  .kakao-noti {
-    position: absolute;
-    top: 48px;
-    left: 12px;
-    right: 12px;
-    z-index: 38;
-    background: rgba(28,31,36,.94);
-    border: 1px solid rgba(255,255,255,.14);
-    backdrop-filter: blur(16px);
-    border-radius: 18px;
-    padding: 11px 13px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    box-shadow: 0 14px 36px rgba(0,0,0,.55);
-    transform: translateY(-130%);
-    opacity: 0;
-  }
-  .s1.active .kakao-noti {
-    animation: dropNoti .45s cubic-bezier(.22,1,.36,1) .15s forwards;
-  }
-  @keyframes dropNoti {
-    to { transform: translateY(0); opacity: 1; }
-  }
-  .kakao-icon {
-    width: 34px; height: 34px; border-radius: 10px;
-    background: #fee500; color: #191919;
     display: flex; align-items: center; justify-content: center;
-    font-weight: 900; font-size: 13px; flex-shrink: 0;
+    font-size: 9px; font-weight: 700; color: rgba(255,255,255,.72);
+    background-size: cover; background-position: center;
   }
-  .kakao-txt .sender { font-size: 12px; font-weight: 800; color: #fff; display: flex; justify-content: space-between; }
-  .kakao-txt .sender span { color: #8c95a0; font-weight: 500; font-size: 11px; }
-  .kakao-txt .msg { font-size: 12.5px; color: #e2e8ee; margin-top: 2px; line-height: 1.3; }
+  .c-tile.ss {
+    background: linear-gradient(135deg, #252a34, #181c23);
+    flex-direction: column; gap: 3px; padding: 6px;
+  }
+  .c-tile.ss .bar { width: 80%; height: 5px; border-radius: 3px; background: rgba(255,255,255,.22); }
+  .c-tile.ss .bar.s { width: 52%; background: rgba(255,255,255,.13); }
+  .c-tile.ss .tag { font-size: 8px; color: #90a0b5; margin-top: 2px; }
 
-  /* Scene 2: One-Tap Auto Scan */
-  .s2 {
-    background: radial-gradient(circle at 50% 35%, rgba(127,227,192,.14), transparent 56%), var(--bg);
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    padding: 24px 20px 44px;
+  .c-tile.rcpt {
+    background: #dcd8ce; color: #4a4843;
+    flex-direction: column; gap: 2px; padding: 5px;
+    font-family: monospace; font-size: 7.5px;
   }
-  .scan-card {
-    background: rgba(14,34,43,.92);
-    border: 1px solid rgba(127,227,192,.28);
-    border-radius: 22px;
-    padding: 22px 18px;
-    box-shadow: 0 20px 50px rgba(0,0,0,.45);
+  .c-tile.chat {
+    background: #9bbbd4; color: #1f2a33;
+    flex-direction: column; gap: 3px; padding: 6px; align-items: flex-end;
   }
-  .scan-cta-btn {
-    width: 100%;
-    padding: 15px 16px;
+  .c-tile.chat .b { background: #fee500; border-radius: 5px; padding: 2px 5px; font-size: 7.5px; }
+  .c-tile.chat .b.l { background: #fff; align-self: flex-start; }
+
+  .c-tile.daily {
+    background: linear-gradient(145deg, #3c352e, #24201c);
+    color: rgba(255,255,255,.55); font-size: 8.5px;
+  }
+  .c-tile.jp-buried {
+    outline: 2px solid var(--mint);
+    outline-offset: -2px;
+  }
+  .c-tile.jp-buried::after {
+    content: '?';
+    position: absolute; top: 3px; right: 3px;
+    width: 15px; height: 15px; border-radius: 50%;
+    background: var(--mint); color: #07141a;
+    font-size: 10px; font-weight: 900;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .s1-bottom-thought {
+    position: absolute; bottom: 26px; left: 16px; right: 16px; z-index: 25;
+    background: rgba(18,22,28,.9);
+    border: 1px solid rgba(255,255,255,.14);
+    backdrop-filter: blur(12px);
     border-radius: 14px;
-    background: var(--mint);
-    color: #07141a;
-    font-size: 15px;
-    font-weight: 900;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-    margin-bottom: 16px;
+    padding: 11px 14px;
+    font-size: 12.5px; color: #dbe4ee; line-height: 1.45;
+    opacity: 0; transform: translateY(10px);
   }
-  .tap-ripple {
-    position: absolute;
-    width: 44px; height: 44px;
-    border-radius: 50%;
-    background: rgba(7,20,26,.28);
-    top: 50%; left: 50%;
-    transform: translate(-50%,-50%) scale(0);
-    opacity: 0;
-  }
-  .s2.active .tap-ripple {
-    animation: ripplePop .55s ease .25s forwards;
-  }
-  @keyframes ripplePop {
-    0% { transform: translate(-50%,-50%) scale(.2); opacity: .9; }
-    100% { transform: translate(-50%,-50%) scale(4.5); opacity: 0; }
-  }
-  .scan-bar-wrap {
-    height: 8px;
-    background: rgba(255,255,255,.1);
-    border-radius: 99px;
-    overflow: hidden;
-    margin-bottom: 14px;
-  }
-  .scan-bar-fill {
-    height: 100%;
-    width: 0%;
-    background: linear-gradient(90deg, var(--emerald), var(--mint));
-  }
-  .s2.active .scan-bar-fill {
-    animation: fillScan 1.8s cubic-bezier(.2,.8,.3,1) .35s forwards;
-  }
-  @keyframes fillScan { to { width: 100%; } }
-  .scan-chips {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .scan-chip {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: rgba(7,20,26,.72);
-    border: 1px solid rgba(127,227,192,.2);
-    padding: 10px 12px;
-    border-radius: 12px;
-    font-size: 13px;
-    font-weight: 700;
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  .s2.active .scan-chip:nth-child(1) { animation: chipIn .32s ease .55s forwards; }
-  .s2.active .scan-chip:nth-child(2) { animation: chipIn .32s ease .95s forwards; }
-  .s2.active .scan-chip:nth-child(3) { animation: chipIn .32s ease 1.35s forwards; }
-  @keyframes chipIn { to { opacity: 1; transform: translateY(0); } }
-  .scan-chip .badge {
-    font-size: 11px;
-    padding: 3px 8px;
-    border-radius: 999px;
-    background: rgba(127,227,192,.16);
-    color: var(--mint);
-  }
-  .scan-chip .badge.gold {
-    background: rgba(245,196,81,.18);
-    color: var(--gold);
-  }
+  .s1.active .s1-bottom-thought { animation: fadeUp .35s ease 1.4s forwards; }
+  @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
 
-  /* Scene 3: Real Japan Map Unlock */
-  .s3 {
-    background: radial-gradient(circle at 52% 55%, rgba(16,185,129,.12), transparent 58%), var(--bg);
+  /* ================= SCENE 2: Auto-Sorting Cascade ================= */
+  .s2 {
+    background: radial-gradient(circle at 50% 28%, rgba(127,227,192,.13), transparent 54%), var(--bg);
+    padding: 28px 16px 26px;
+    display: flex; flex-direction: column; justify-content: flex-end;
   }
-  .map-hud {
-    position: absolute;
-    bottom: 26px;
-    left: 16px;
-    right: 16px;
-    z-index: 20;
+  .sort-status {
     background: rgba(14,34,43,.88);
     border: 1px solid rgba(127,227,192,.26);
-    backdrop-filter: blur(10px);
-    border-radius: 18px;
-    padding: 13px 15px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+    border-radius: 16px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
   }
-  .map-hud .stat-num { font-size: 22px; font-weight: 900; color: var(--mint); }
-  .map-hud .stat-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
-  .map-hud .pill-list { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; max-width: 195px; }
-  .map-hud .pill {
-    font-size: 11px; font-weight: 800; padding: 4px 8px; border-radius: 999px;
-    background: rgba(127,227,192,.14); color: var(--mint); border: 1px solid rgba(127,227,192,.3);
-    opacity: 0; transform: scale(.85); transition: all .25s ease;
+  .sort-top-row {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12px; font-weight: 700; margin-bottom: 8px;
   }
-  .map-hud .pill.gold {
-    background: rgba(245,196,81,.16); color: var(--gold); border-color: rgba(245,196,81,.45);
-  }
-  .map-hud .pill.show { opacity: 1; transform: scale(1); }
+  .sort-top-row .dim { color: var(--muted); font-size: 11px; }
+  .sort-bar { height: 7px; border-radius: 99px; background: rgba(255,255,255,.1); overflow: hidden; }
+  .sort-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--emerald), var(--mint)); }
+  .s2.active .sort-bar-fill { animation: sortFill 2.2s cubic-bezier(.22,.85,.32,1) .15s forwards; }
+  @keyframes sortFill { to { width: 100%; } }
 
+  .trip-stack { display: flex; flex-direction: column; gap: 9px; }
+  .trip-row {
+    display: flex; align-items: center; gap: 11px;
+    background: rgba(14,34,43,.94);
+    border: 1px solid rgba(127,227,192,.22);
+    border-radius: 15px;
+    padding: 9px 11px;
+    opacity: 0; transform: translateY(14px) scale(.97);
+  }
+  .s2.active .trip-row:nth-child(1) { animation: rowPop .32s ease .35s forwards; }
+  .s2.active .trip-row:nth-child(2) { animation: rowPop .32s ease .75s forwards; }
+  .s2.active .trip-row:nth-child(3) { animation: rowPop .32s ease 1.15s forwards; }
+  .s2.active .trip-row:nth-child(4) { animation: rowPop .32s ease 1.55s forwards; }
+  @keyframes rowPop { to { opacity: 1; transform: translateY(0) scale(1); } }
+  .trip-thumb {
+    width: 46px; height: 46px; border-radius: 10px;
+    object-fit: cover; flex-shrink: 0;
+    border: 1px solid rgba(255,255,255,.16);
+  }
+  .trip-info { flex: 1; min-width: 0; }
+  .trip-date { font-size: 11px; font-weight: 800; color: var(--mint); }
+  .trip-date.gold { color: var(--gold); }
+  .trip-place { font-size: 14px; font-weight: 800; color: #fff; margin-top: 1px; }
+  .trip-sub { font-size: 11px; color: var(--muted); margin-top: 1px; }
+  .trip-cnt {
+    font-size: 11px; font-weight: 800;
+    background: rgba(127,227,192,.14); color: var(--mint);
+    padding: 4px 8px; border-radius: 999px; white-space: nowrap;
+  }
+  .trip-cnt.gold { background: rgba(245,196,81,.18); color: var(--gold); }
+
+  /* ================= SCENE 3: Real Japan Map + Photo Pins ================= */
+  .s3 {
+    background: radial-gradient(circle at 52% 52%, rgba(16,185,129,.12), transparent 58%), var(--bg);
+  }
   .jp-svg-wrap {
-    position: absolute;
-    top: 22%;
-    left: 0; right: 0;
-    bottom: 108px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 8px;
+    position: absolute; top: 19%; left: 0; right: 0; bottom: 102px;
+    display: flex; align-items: center; justify-content: center;
+    padding: 6px;
   }
-  #jpMapSvg {
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-  }
+  #jpMapSvg { width: 100%; height: 100%; overflow: visible; }
   #jpMapSvg path.pref {
-    fill: #132831;
-    stroke: #244552;
-    stroke-width: 1.4;
-    transition: fill .35s ease, filter .35s ease;
+    fill: #12262f; stroke: #244552; stroke-width: 1.4;
+    transition: fill .32s ease, filter .32s ease;
   }
   #jpMapSvg path.pref.lit-mint {
-    fill: #7fe3c0;
-    stroke: #e9fff7;
-    filter: drop-shadow(0 0 10px rgba(127,227,192,.75));
+    fill: #7fe3c0; stroke: #ebfff8;
+    filter: drop-shadow(0 0 10px rgba(127,227,192,.7));
   }
   #jpMapSvg path.pref.lit-gold {
-    fill: #f5c451;
-    stroke: #fff7df;
+    fill: #f5c451; stroke: #fff8e2;
     filter: drop-shadow(0 0 12px rgba(245,196,81,.85));
   }
-  .pin-label {
-    font-size: 24px;
-    font-weight: 900;
-    fill: #ffffff;
-    paint-order: stroke;
-    stroke: #07141a;
-    stroke-width: 6px;
-    opacity: 0;
-    transition: opacity .3s ease;
-  }
-  .pin-label.show { opacity: 1; }
 
-  /* Scene 4: People-in-frame Memory Replay */
+  /* Floating photo+date pin cards over map */
+  .map-pin-card {
+    position: absolute;
+    z-index: 25;
+    display: flex; align-items: center; gap: 7px;
+    background: rgba(7,20,26,.92);
+    border: 1.5px solid rgba(127,227,192,.55);
+    border-radius: 12px;
+    padding: 5px 8px 5px 5px;
+    box-shadow: 0 10px 24px rgba(0,0,0,.55);
+    opacity: 0; transform: scale(.82) translateY(6px);
+    transition: all .28s cubic-bezier(.22,1,.36,1);
+  }
+  .map-pin-card.gold { border-color: rgba(245,196,81,.78); }
+  .map-pin-card.show { opacity: 1; transform: scale(1) translateY(0); }
+  .map-pin-card img { width: 32px; height: 32px; border-radius: 7px; object-fit: cover; }
+  .map-pin-card .pc-t { font-size: 11px; font-weight: 800; color: #fff; line-height: 1.2; }
+  .map-pin-card .pc-d { font-size: 9.5px; font-weight: 700; color: var(--mint); }
+  .map-pin-card.gold .pc-d { color: var(--gold); }
+
+  .map-hud {
+    position: absolute; bottom: 22px; left: 16px; right: 16px; z-index: 28;
+    background: rgba(14,34,43,.9);
+    border: 1px solid rgba(127,227,192,.28);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    padding: 12px 14px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .map-hud .num { font-size: 19px; font-weight: 900; color: var(--mint); }
+  .map-hud .sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .map-hud .hint { font-size: 11px; font-weight: 700; color: var(--gold); background: rgba(245,196,81,.14); padding: 5px 9px; border-radius: 999px; }
+
+  /* ================= SCENE 4: People Memory Replay ================= */
   .s4 { background: #07141a; }
-  .replay-photo-stage {
-    position: absolute;
-    inset: 0;
-  }
+  .replay-photo-stage { position: absolute; inset: 0; }
   .replay-slide {
-    position: absolute;
-    inset: 0;
-    background-size: cover;
-    background-position: center;
-    opacity: 0;
-    transform: scale(1.06);
-    transition: opacity .45s ease, transform 1.6s ease;
-    filter: contrast(1.04) saturate(1.08) sepia(.08);
+    position: absolute; inset: 0;
+    background-size: cover; background-position: center;
+    opacity: 0; transform: scale(1.05);
+    transition: opacity .42s ease, transform 1.4s ease;
+    filter: contrast(1.04) saturate(1.08) sepia(.07);
   }
-  .replay-slide.on {
-    opacity: 1;
-    transform: scale(1.0);
-  }
+  .replay-slide.on { opacity: 1; transform: scale(1.0); }
   .replay-vignette {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(7,20,26,.65) 0%, rgba(7,20,26,.12) 38%, rgba(7,20,26,.15) 62%, rgba(7,20,26,.92) 100%);
-    z-index: 5;
+    position: absolute; inset: 0; z-index: 5;
+    background: linear-gradient(180deg, rgba(7,20,26,.62) 0%, rgba(7,20,26,.08) 38%, rgba(7,20,26,.12) 60%, rgba(7,20,26,.92) 100%);
   }
-  .replay-card-bottom {
-    position: absolute;
-    bottom: 28px;
-    left: 16px;
-    right: 16px;
-    z-index: 15;
-    background: rgba(7,20,26,.78);
-    border: 1px solid rgba(127,227,192,.3);
+  .replay-card {
+    position: absolute; bottom: 26px; left: 16px; right: 16px; z-index: 15;
+    background: rgba(7,20,26,.82);
+    border: 1px solid rgba(127,227,192,.32);
     backdrop-filter: blur(12px);
     border-radius: 18px;
     padding: 14px 16px;
   }
-  .replay-meta-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 6px;
-  }
+  .replay-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
   .replay-city { font-size: 16px; font-weight: 900; color: #fff; }
-  .replay-visit-pill {
+  .replay-pill {
     font-size: 11px; font-weight: 800;
     background: rgba(245,196,81,.2); color: var(--gold);
     border: 1px solid rgba(245,196,81,.45);
     padding: 3px 9px; border-radius: 999px;
   }
-  .replay-tabs { display: flex; gap: 6px; margin-top: 8px; }
-  .replay-tab {
-    font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 8px;
-    background: rgba(255,255,255,.08); color: #b9cfc8;
-  }
+  .replay-sub { font-size: 12.5px; color: #dcebe6; font-weight: 600; }
+  .replay-tabs { display: flex; gap: 6px; margin-top: 9px; }
+  .replay-tab { font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 8px; background: rgba(255,255,255,.09); color: #b9cfc8; }
   .replay-tab.on { background: var(--mint); color: #07141a; }
 
-  /* Scene 5: Brand Endcard */
+  /* ================= SCENE 5: Clean Endcard ================= */
   .s5 {
-    background: radial-gradient(circle at 50% 42%, rgba(127,227,192,.18), transparent 55%), #07141a;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 30px 24px;
+    background: radial-gradient(circle at 50% 42%, rgba(127,227,192,.16), transparent 55%), #07141a;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 28px 24px;
   }
   .end-logo {
-    width: 84px; height: 84px;
-    border-radius: 22px;
-    object-fit: cover;
-    box-shadow: 0 14px 40px rgba(16,185,129,.35);
+    width: 80px; height: 80px; border-radius: 22px; object-fit: cover;
+    box-shadow: 0 14px 38px rgba(16,185,129,.32);
     border: 1px solid rgba(127,227,192,.35);
-    margin-bottom: 16px;
+    margin-bottom: 14px;
   }
-  .end-brand { font-size: 28px; font-weight: 900; letter-spacing: -0.03em; color: #fff; }
+  .end-brand { font-size: 27px; font-weight: 900; letter-spacing: -0.03em; }
   .end-brand span { color: var(--mint); }
-  .end-copy {
-    margin-top: 12px;
-    font-size: 17px;
-    font-weight: 800;
-    line-height: 1.4;
-    color: #eaf5f1;
-    word-break: keep-all;
-  }
+  .end-copy { margin-top: 12px; font-size: 16.5px; font-weight: 800; line-height: 1.42; color: #eaf5f1; word-break: keep-all; }
   .end-cta {
-    margin-top: 22px;
-    background: var(--mint);
-    color: #07141a;
-    font-size: 13.5px;
-    font-weight: 900;
-    padding: 12px 20px;
-    border-radius: 999px;
-    box-shadow: 0 10px 28px rgba(127,227,192,.3);
+    margin-top: 20px; background: var(--mint); color: #07141a;
+    font-size: 13px; font-weight: 900; padding: 12px 20px; border-radius: 999px;
   }
-  .meta-note {
-    font-size: 12px;
-    color: #8aa09a;
-    text-align: center;
-    max-width: 390px;
-    line-height: 1.5;
-  }
+  .meta-note { font-size: 12px; color: #8aa09a; text-align: center; max-width: 390px; line-height: 1.5; }
 </style>
 </head>
 <body>
@@ -522,15 +410,15 @@
 <div class="toolbar">
   <button class="primary" id="btnPlay">▶ 처음부터 재생 (15s)</button>
   <button id="btnPause">⏸ 일시정지</button>
-  <button id="btnRecord">🎬 녹화 모드 (테두리 숨김)</button>
+  <button id="btnRecord">🎬 녹화 모드</button>
   <a href="index.html" target="_blank" rel="noopener noreferrer">스토리보드 ↗</a>
 </div>
 <div class="toolbar" id="cutButtons">
-  <button data-t="0">Cut 1 훅</button>
-  <button data-t="2800">Cut 2 스캔</button>
-  <button data-t="5200">Cut 3 지도</button>
-  <button data-t="9200">Cut 4 인물추억</button>
-  <button data-t="12600">Cut 5 엔드카드</button>
+  <button data-t="0">Cut 1 사진 못 찾음</button>
+  <button data-t="3200">Cut 2 쭈주죽 정리</button>
+  <button data-t="6200">Cut 3 지도+날짜</button>
+  <button data-t="10000">Cut 4 그날 추억</button>
+  <button data-t="13000">Cut 5 엔드카드</button>
 </div>
 
 <div class="stage-wrap" id="stage">
@@ -538,58 +426,99 @@
   <div class="dev-badge">개발 중 · 사전 알림</div>
 
   <div class="caption-box" id="captionBox">
-    <div class="caption-main" id="capMain">"잠만… 나 저번에<br><em>일본 어디 갔었지?</em>"</div>
+    <div class="caption-main" id="capMain"></div>
     <div class="caption-sub" id="capSub" style="display:none"></div>
   </div>
 
-  <!-- SCENE 1: Chaos Gallery + KakaoTalk -->
+  <!-- SCENE 1: Realistic Cluttered Gallery Search -->
   <section class="scene s1 active" id="s1">
-    <div class="ios-header">
-      <div class="title">최근 항목</div>
-      <div class="count">사진 4,812장</div>
+    <div class="ios-top">
+      <div class="ttl">최근 항목</div>
+      <div class="cnt">사진 6,420장</div>
     </div>
-    <div class="kakao-noti">
-      <div class="kakao-icon">TALK</div>
-      <div class="kakao-txt">
-        <div class="sender">민지 <span>지금</span></div>
-        <div class="msg">야 너 작년에 교토에서 찍은 그 골목 어디야? 나 담주에 감</div>
-      </div>
+    <div class="scroll-date-pill" id="scrollDate">2025년 11월</div>
+    <div class="clutter-grid" id="clutterGrid"></div>
+    <div class="s1-bottom-thought">
+      스크린샷·영수증·일상 사진 6천 장 사이…<br>
+      <b style="color:#7fe3c0">“어? 여기 작년 봄이었나, 교토 어디였지?”</b>
     </div>
-    <div class="gallery-scroll" id="galleryGrid"></div>
   </section>
 
-  <!-- SCENE 2: One-tap Auto Scan -->
+  <!-- SCENE 2: Auto-Sorting into When & Where -->
   <section class="scene s2" id="s2">
-    <div class="scan-card">
-      <div class="scan-cta-btn">
-        갔다 온 곳 찾아보기
-        <div class="tap-ripple"></div>
+    <div class="sort-status">
+      <div class="sort-top-row">
+        <span>일본 여행 사진만 자동 정리 중</span>
+        <span class="dim" id="sortPct">일상·캡처 6,256장 제외</span>
       </div>
-      <div class="scan-bar-wrap"><div class="scan-bar-fill"></div></div>
-      <div class="scan-chips">
-        <div class="scan-chip"><span>📍 교토 · 기온 &amp; 후시미 이나리</span><span class="badge gold">2회 · 42장</span></div>
-        <div class="scan-chip"><span>📍 오사카 · 도톤보리</span><span class="badge">2025.03 · 31장</span></div>
-        <div class="scan-chip"><span>📍 도쿄 · 시부야 &amp; 도쿄타워</span><span class="badge">2025.09 · 58장</span></div>
+      <div class="sort-bar"><div class="sort-bar-fill"></div></div>
+    </div>
+    <div class="trip-stack">
+      <div class="trip-row">
+        <img class="trip-thumb" src="photo-kyoto-pontocho.jpg" alt="" />
+        <div class="trip-info">
+          <div class="trip-date gold">2025.04.12 – 04.15 · 2번째 교토</div>
+          <div class="trip-place">교토 · 폰토초 &amp; 기온</div>
+          <div class="trip-sub">위치·날짜 자동 분류됨</div>
+        </div>
+        <div class="trip-cnt gold">29장</div>
+      </div>
+      <div class="trip-row">
+        <img class="trip-thumb" src="photo-kagawa-sea.jpg" alt="" />
+        <div class="trip-info">
+          <div class="trip-date">2025.02.08 – 02.11</div>
+          <div class="trip-place">오사카 · 도톤보리 &amp; 우메다</div>
+          <div class="trip-sub">위치·날짜 자동 분류됨</div>
+        </div>
+        <div class="trip-cnt">35장</div>
+      </div>
+      <div class="trip-row">
+        <img class="trip-thumb" src="photo-kyoto-gion.jpg" alt="" />
+        <div class="trip-info">
+          <div class="trip-date gold">2024.11.02 – 11.05 · 1번째 교토</div>
+          <div class="trip-place">교토 · 후시미 이나리 &amp; 기온</div>
+          <div class="trip-sub">위치·날짜 자동 분류됨</div>
+        </div>
+        <div class="trip-cnt gold">42장</div>
+      </div>
+      <div class="trip-row">
+        <img class="trip-thumb" src="photo-kyoto-torii.jpg" alt="" />
+        <div class="trip-info">
+          <div class="trip-date">2023.11.18 – 11.22</div>
+          <div class="trip-place">도쿄 · 시부야 &amp; 도쿄타워</div>
+          <div class="trip-sub">위치·날짜 자동 분류됨</div>
+        </div>
+        <div class="trip-cnt">58장</div>
       </div>
     </div>
   </section>
 
-  <!-- SCENE 3: Real Japan Map Unlock -->
+  <!-- SCENE 3: Real Japan Map + Photo & Date Pins -->
   <section class="scene s3" id="s3">
     <div class="jp-svg-wrap">
       <svg id="jpMapSvg" viewBox="0 0 1000 1132"></svg>
     </div>
+
+    <!-- Photo + Date Pins anchored neatly over map -->
+    <div class="map-pin-card" id="pin-tokyo" style="top:54%; right:16px;">
+      <img src="photo-kyoto-torii.jpg" alt="" />
+      <div><div class="pc-t">도쿄</div><div class="pc-d">23.11 · 58장</div></div>
+    </div>
+    <div class="map-pin-card gold" id="pin-kyoto" style="top:42%; left:16px;">
+      <img src="photo-kyoto-gion.jpg" alt="" />
+      <div><div class="pc-t">교토 ★2회</div><div class="pc-d">24.11 · 25.04</div></div>
+    </div>
+    <div class="map-pin-card" id="pin-osaka" style="top:65%; left:22px;">
+      <img src="photo-kagawa-sea.jpg" alt="" />
+      <div><div class="pc-t">오사카</div><div class="pc-d">25.02 · 35장</div></div>
+    </div>
+
     <div class="map-hud">
       <div>
-        <div class="stat-num" id="statCount">0 / 47</div>
-        <div class="stat-sub">다녀온 일본 지역 자동 정리</div>
+        <div class="num" id="statCount">0개 지역 정리됨</div>
+        <div class="sub">일본 사진 164장 · 4번의 여행</div>
       </div>
-      <div class="pill-list">
-        <span class="pill" id="p-tokyo">도쿄</span>
-        <span class="pill" id="p-osaka">오사카</span>
-        <span class="pill gold" id="p-kyoto">교토 2번★</span>
-        <span class="pill" id="p-fukuoka">후쿠오카</span>
-      </div>
+      <div class="hint">교토 2번 방문 ★</div>
     </div>
   </section>
 
@@ -601,12 +530,12 @@
       <div class="replay-slide" id="rs2" style="background-image:url('photo-kyoto-pontocho.jpg')"></div>
       <div class="replay-vignette"></div>
     </div>
-    <div class="replay-card-bottom">
-      <div class="replay-meta-row">
-        <div class="replay-city">교토부 · Kyoto</div>
-        <div class="replay-visit-pill">2번 와봤어요</div>
+    <div class="replay-card">
+      <div class="replay-top">
+        <div class="replay-city">교토 · Kyoto</div>
+        <div class="replay-pill">2번 와봤어요</div>
       </div>
-      <div style="font-size:12px;color:#cde0da;" id="replaySub">1번째 · 2024.11 기온 골목 노을</div>
+      <div class="replay-sub" id="replaySub">2024.11.03 · 기온 골목 노을 (1번째 교토)</div>
       <div class="replay-tabs">
         <span class="replay-tab on" id="rt0">1번째 · 24.11</span>
         <span class="replay-tab" id="rt1">2번째 · 25.04</span>
@@ -619,40 +548,56 @@
   <section class="scene s5" id="s5">
     <img class="end-logo" src="trippic-logo.jpg" alt="TripPic" />
     <div class="end-brand">Trip<span>Pic</span></div>
-    <div class="end-copy">내 일본 여행 기록,<br>한 번 쭉 정리해볼 사람?</div>
-    <div class="end-cta">프로필 링크 사전 알림 → 출시일 알림</div>
+    <div class="end-copy">내 갤러리 일본 여행 사진,<br>언제 어디 갔었는지 한 번에 정리</div>
+    <div class="end-cta">프로필 링크 사전 알림 · 출시일 알림</div>
   </section>
 </div>
 
 <div class="meta-note">
-  실제 일본 47개 도도부현 SVG 지도 + 인물 추억 사진 기반 9:16 15초 시안입니다.<br>
-  <b>녹화 모드</b>를 누르고 화면 녹화하면 바로 릴스/쇼츠 편집 소스로 쓸 수 있습니다. (ESC로 복귀)
+  v2: 일상 사진·캡처에 파묻힌 현실 갤러리 → 일본 사진만 날짜·지역별 쭈주죽 자동 정리 → 지도 썸네일 핀 → 인물 추억 리플레이.
 </div>
 
 <script src="map-data.js"></script>
 <script>
 (function(){
-  // 1. Build chaotic gallery tiles using real photos
-  const photos = [
-    'photo-kyoto-gion.jpg', 'photo-kyoto-torii.jpg', 'photo-kyoto-pontocho.jpg',
-    'photo-kagawa-sea.jpg', 'photo-kyoto-gion.jpg', 'photo-kyoto-pontocho.jpg',
-    'photo-kyoto-torii.jpg', 'photo-kagawa-sea.jpg', 'photo-kyoto-gion.jpg',
-    'photo-kyoto-pontocho.jpg', 'photo-kyoto-torii.jpg', 'photo-kyoto-gion.jpg',
-    'photo-kagawa-sea.jpg', 'photo-kyoto-pontocho.jpg', 'photo-kyoto-torii.jpg',
-    'photo-kyoto-gion.jpg', 'photo-kyoto-pontocho.jpg', 'photo-kagawa-sea.jpg',
-    'photo-kyoto-torii.jpg', 'photo-kyoto-gion.jpg', 'photo-kyoto-pontocho.jpg'
+  // 1. Build Realistic Cluttered Gallery (48 tiles: screenshots, receipts, chats, daily photos, and a few buried Japan photos)
+  const grid = document.getElementById('clutterGrid');
+  const types = [
+    {t:'ss', l:'은행 이체 캡처'}, {t:'chat', l:'카톡 캡처'}, {t:'daily', l:'점심 커피'}, {t:'rcpt', l:'영수증'},
+    {t:'ss', l:'쇼핑몰 찜'}, {t:'daily', l:'출근길'}, {t:'ss', l:'메모장'}, {t:'chat', l:'단톡 캡처'},
+    {t:'daily', l:'고양이'}, {t:'rcpt', l:'택배 송장'}, {t:'ss', l:'유튜브 캡처'}, {t:'daily', l:'헬스장'},
+    {t:'chat', l:'약속 시간'}, {t:'ss', l:'항공권 캡처'}, {t:'jp', src:'photo-kyoto-pontocho.jpg'}, {t:'daily', l:'카페'},
+    {t:'ss', l:'맛집 저장'}, {t:'rcpt', l:'카드 내역'}, {t:'daily', l:'비 오는 날'}, {t:'ss', l:'회의 필기'},
+    {t:'chat', l:'링크 공유'}, {t:'daily', l:'저녁 밥'}, {t:'ss', l:'쿠폰 바코드'}, {t:'daily', l:'지하철'},
+    {t:'rcpt', l:'편의점'}, {t:'jp', src:'photo-kyoto-gion.jpg'}, {t:'ss', l:'길찾기 캡처'}, {t:'daily', l:'셀카'},
+    {t:'chat', l:'숙소 링크'}, {t:'ss', l:'예약 번호'}, {t:'daily', l:'야식'}, {t:'rcpt', l:'면세 영수증'},
+    {t:'ss', l:'환율 캡처'}, {t:'daily', l:'하늘'}, {t:'jp', src:'photo-kyoto-torii.jpg'}, {t:'chat', l:'메뉴판'},
+    {t:'daily', l:'강아지'}, {t:'ss', l:'뉴스 캡처'}, {t:'rcpt', l:'주차권'}, {t:'daily', l:'책상'},
+    {t:'ss', l:'일정 메모'}, {t:'daily', l:'퇴근길'}, {t:'jp', src:'photo-kagawa-sea.jpg'}, {t:'chat', l:'지도 캡처'},
+    {t:'daily', l:'커피'}, {t:'ss', l:'배달 내역'}, {t:'rcpt', l:'영수증'}, {t:'daily', l:'주말'}
   ];
-  const dates = ['24.11','24.11','25.04','23.08','24.11','25.04','24.11','23.08','25.09','25.04','24.11','25.09','23.08','25.04','24.11','25.09','25.04','23.08','24.11','25.09','25.04'];
-  const grid = document.getElementById('galleryGrid');
-  photos.forEach((src, i) => {
+  types.forEach(item => {
     const d = document.createElement('div');
-    d.className = 'g-tile';
-    d.style.backgroundImage = `url('${src}')`;
-    d.innerHTML = `<span class="date-tag">${dates[i]}</span>`;
+    if (item.t === 'jp') {
+      d.className = 'c-tile jp-buried';
+      d.style.backgroundImage = `url('${item.src}')`;
+    } else if (item.t === 'ss') {
+      d.className = 'c-tile ss';
+      d.innerHTML = `<div class="bar"></div><div class="bar s"></div><div class="bar"></div><div class="tag">${item.l}</div>`;
+    } else if (item.t === 'rcpt') {
+      d.className = 'c-tile rcpt';
+      d.innerHTML = `<div>*** RECEIPT ***</div><div>12,800 KRW</div><div>${item.l}</div>`;
+    } else if (item.t === 'chat') {
+      d.className = 'c-tile chat';
+      d.innerHTML = `<div class="b l">여기 어디?</div><div class="b">잠만 찾아봄</div>`;
+    } else {
+      d.className = 'c-tile daily';
+      d.textContent = item.l;
+    }
     grid.appendChild(d);
   });
 
-  // 2. Render Real Japan SVG Map from RM_JP_MAP
+  // 2. Render Real Japan SVG Map
   const svg = document.getElementById('jpMapSvg');
   if (window.RM_JP_MAP) {
     const ns = 'http://www.w3.org/2000/svg';
@@ -662,7 +607,7 @@
     rect.setAttribute('width', ins.w); rect.setAttribute('height', ins.h);
     rect.setAttribute('rx', '16');
     rect.setAttribute('fill', 'rgba(7,20,26,.45)');
-    rect.setAttribute('stroke', 'rgba(127,227,192,.25)');
+    rect.setAttribute('stroke', 'rgba(127,227,192,.22)');
     rect.setAttribute('stroke-width', '2');
     rect.setAttribute('stroke-dasharray', '8 6');
     svg.appendChild(rect);
@@ -674,38 +619,17 @@
       path.setAttribute('id', 'pref-' + pref.c);
       svg.appendChild(path);
     });
-
-    const labels = [
-      { id: 'lbl-tokyo', c: 13, txt: '도쿄', dx: 18, dy: -8 },
-      { id: 'lbl-kyoto', c: 26, txt: '교토 ★2', dx: -45, dy: -22 },
-      { id: 'lbl-osaka', c: 27, txt: '오사카', dx: -15, dy: 42 },
-      { id: 'lbl-fukuoka', c: 40, txt: '후쿠오카', dx: -40, dy: -20 }
-    ];
-    labels.forEach(l => {
-      const pref = window.RM_JP_MAP.p.find(x => x.c === l.c);
-      if (!pref) return;
-      const t = document.createElementNS(ns, 'text');
-      t.setAttribute('x', pref.x + l.dx);
-      t.setAttribute('y', pref.y + l.dy);
-      t.setAttribute('id', l.id);
-      t.setAttribute('class', 'pin-label');
-      t.textContent = l.txt;
-      svg.appendChild(t);
-    });
   }
 
   // 3. Timeline Engine (15,000 ms)
   const DURATION = 15000;
-  let elapsed = 0;
-  let playing = true;
-  let lastTs = null;
-  let currentScene = -1;
-
+  let elapsed = 0, playing = true, lastTs = null, currentScene = -1;
   const scenes = [1,2,3,4,5].map(n => document.getElementById('s'+n));
   const capBox = document.getElementById('captionBox');
   const capMain = document.getElementById('capMain');
   const capSub = document.getElementById('capSub');
   const progFill = document.getElementById('progFill');
+  const scrollDate = document.getElementById('scrollDate');
   const statCount = document.getElementById('statCount');
 
   function setCaption(main, sub, show = true) {
@@ -716,28 +640,21 @@
   }
 
   function resetMap() {
-    [13, 27, 26, 40].forEach(c => {
+    [13, 26, 27].forEach(c => {
       const el = document.getElementById('pref-' + c);
       if (el) el.setAttribute('class', 'pref');
     });
-    ['lbl-tokyo','lbl-osaka','lbl-kyoto','lbl-fukuoka'].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) el.classList.remove('show');
-    });
-    ['p-tokyo','p-osaka','p-kyoto','p-fukuoka'].forEach(id => {
-      document.getElementById(id).classList.remove('show');
-    });
-    statCount.textContent = '0 / 47';
+    ['pin-tokyo','pin-kyoto','pin-osaka'].forEach(id => document.getElementById(id).classList.remove('show'));
+    statCount.textContent = '0개 지역 정리됨';
   }
 
   function renderAt(ms) {
     progFill.style.width = Math.min(100, (ms / DURATION) * 100) + '%';
-
     let sIdx = 0;
-    if (ms < 2800) sIdx = 0;
-    else if (ms < 5200) sIdx = 1;
-    else if (ms < 9200) sIdx = 2;
-    else if (ms < 12600) sIdx = 3;
+    if (ms < 3200) sIdx = 0;
+    else if (ms < 6200) sIdx = 1;
+    else if (ms < 10000) sIdx = 2;
+    else if (ms < 13000) sIdx = 3;
     else sIdx = 4;
 
     if (sIdx !== currentScene) {
@@ -747,52 +664,54 @@
           sc.classList.remove('active');
           void sc.offsetWidth;
           sc.classList.add('active');
-        } else {
-          sc.classList.remove('active');
-        }
+        } else sc.classList.remove('active');
       });
-      if (sIdx === 0) setCaption('"잠만… 나 저번에<br><em>일본 어디 갔었지?</em>"', null, true);
-      if (sIdx === 1) setCaption('구글맵에 일일이 찍지 말고<br><em>갤러리 한 번만 훑으세요</em>', '서버 전송 X · 내 폰 안에서 바로', true);
+      if (sIdx === 0) setCaption('작년 일본 여행 사진 찾는데<br><em>사진이 너무 많아서 못 찾겠을 때</em>', null, true);
+      if (sIdx === 1) setCaption('앱 켜고 한 번만 훑으면<br><em>언제 어디 갔었는지 쭈주죽 정리됨</em>', '서버 전송 없이 내 폰 안에서만', true);
       if (sIdx === 2) {
         resetMap();
-        setCaption('내가 일본 어디까지 가봤는지<br><em>3초 만에 쭉 정리 끝</em>', '2번 간 곳은 골드 배지', true);
+        setCaption('내가 다녀온 일본이<br><em>날짜랑 지도로 한눈에 보임</em>', null, true);
       }
-      if (sIdx === 3) setCaption('그날 누구랑 어디 갔었는지<br><em>회차별 추억으로 다 살아남</em>', null, true);
+      if (sIdx === 3) setCaption('“아 맞다, 여기 교토 기온이었지”<br><em>회차별 추억까지 바로 열림</em>', null, true);
       if (sIdx === 4) setCaption('', null, false);
     }
 
-    // Scene 3 staggered map lighting
-    if (sIdx === 2) {
-      const t = ms - 5200;
-      let cnt = 0;
-      const lit = (prefId, cls, lblId, pillId, on) => {
-        const p = document.getElementById('pref-' + prefId);
-        if (p) p.setAttribute('class', on ? ('pref ' + cls) : 'pref');
-        const l = document.getElementById(lblId);
-        if (l) l.classList.toggle('show', on);
-        document.getElementById(pillId).classList.toggle('show', on);
-        if (on) cnt++;
-      };
-      lit(13, 'lit-mint', 'lbl-tokyo', 'p-tokyo', t >= 350);
-      lit(27, 'lit-mint', 'lbl-osaka', 'p-osaka', t >= 1050);
-      lit(26, 'lit-gold', 'lbl-kyoto', 'p-kyoto', t >= 1750);
-      lit(40, 'lit-mint', 'lbl-fukuoka', 'p-fukuoka', t >= 2450);
-      statCount.textContent = cnt + ' / 47';
+    // Scene 1 scrolling date pill
+    if (sIdx === 0) {
+      const dates = ['2025년 11월','2025년 8월','2025년 4월','2024년 11월','2024년 5월'];
+      const di = Math.min(dates.length - 1, Math.floor((ms / 3200) * dates.length));
+      scrollDate.textContent = dates[di];
     }
 
-    // Scene 4 photo slides
+    // Scene 3 staggered map + photo pin cards
+    if (sIdx === 2) {
+      const t = ms - 6200;
+      let cnt = 0;
+      const lit = (prefId, cls, pinId, on) => {
+        const p = document.getElementById('pref-' + prefId);
+        if (p) p.setAttribute('class', on ? ('pref ' + cls) : 'pref');
+        document.getElementById(pinId).classList.toggle('show', on);
+        if (on) cnt++;
+      };
+      lit(13, 'lit-mint', 'pin-tokyo', t >= 350);
+      lit(26, 'lit-gold', 'pin-kyoto', t >= 1200);
+      lit(27, 'lit-mint', 'pin-osaka', t >= 2050);
+      statCount.textContent = cnt + '개 지역 정리됨';
+    }
+
+    // Scene 4 slides
     if (sIdx === 3) {
-      const t = ms - 9200;
-      const slideIdx = t < 1150 ? 0 : (t < 2300 ? 1 : 2);
-      [0,1,2].forEach(i => document.getElementById('rs'+i).classList.toggle('on', i === slideIdx));
-      document.getElementById('rt0').classList.toggle('on', slideIdx < 2);
-      document.getElementById('rt1').classList.toggle('on', slideIdx === 2);
+      const t = ms - 10000;
+      const si = t < 1000 ? 0 : (t < 2000 ? 1 : 2);
+      [0,1,2].forEach(i => document.getElementById('rs'+i).classList.toggle('on', i === si));
+      document.getElementById('rt0').classList.toggle('on', si < 2);
+      document.getElementById('rt1').classList.toggle('on', si === 2);
       const subs = [
-        '1번째 · 2024.11 기온 골목 노을',
-        '1번째 · 2024.11 후시미 이나리 아침',
-        '2번째 · 2025.04 비 온 뒤 폰토초 밤거리'
+        '2024.11.03 · 기온 골목 노을 (1번째 교토)',
+        '2024.11.04 · 후시미 이나리 아침 (1번째 교토)',
+        '2025.04.13 · 비 온 뒤 폰토초 밤거리 (2번째 교토)'
       ];
-      document.getElementById('replaySub').textContent = subs[slideIdx];
+      document.getElementById('replaySub').textContent = subs[si];
     }
   }
 
@@ -813,12 +732,7 @@
   document.getElementById('btnRecord').onclick = () => { document.body.classList.toggle('record-mode'); };
   document.addEventListener('keydown', e => { if (e.key === 'Escape') document.body.classList.remove('record-mode'); });
   document.querySelectorAll('#cutButtons button').forEach(btn => {
-    btn.onclick = () => {
-      elapsed = Number(btn.dataset.t);
-      currentScene = -1;
-      playing = true;
-      renderAt(elapsed);
-    };
+    btn.onclick = () => { elapsed = Number(btn.dataset.t); currentScene = -1; playing = true; renderAt(elapsed); };
   });
 
   renderAt(0);
